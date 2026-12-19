@@ -56,6 +56,21 @@
 	<style>
 		a {text-decoration:none;}
 		hr {margin-top: 5px; margin-bottom: 5px;}
+		/* Links page: landscape map and tags (same style as AI Links) */
+		.ai-reviewed {background:#eef3f8; border-left:4px solid #0b59b3; padding:8px 12px; border-radius:4px;}
+		.ai-map {display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:10px; margin:15px 0 8px;}
+		.ai-box {display:block; border:1px solid #dbe3ec; border-top:4px solid #0b59b3; border-radius:6px; padding:10px 12px; background:#fff; color:#3b4a5a; transition:box-shadow .15s;}
+		.ai-box:hover {box-shadow:0 2px 8px rgba(11,89,179,.18); text-decoration:none;}
+		.ai-box-wide {grid-column:1 / -1;}
+		.ai-box-title {display:block; font-weight:700; color:#0b59b3; margin-bottom:3px;}
+		.ai-box-items {display:block; font-size:.85em; line-height:1.35;}
+		.ai-legend {font-size:.9em; color:#5b6573; margin-bottom:20px;}
+		.tg {display:inline-block; font-size:12px; line-height:18px; padding:0 6px; border-radius:3px; border:1px solid; vertical-align:middle;}
+		.tg-open {color:#1e7a46; border-color:#9fd3b4; background:#eef8f2;}
+		.tg-res {color:#5b6573; border-color:#c5cdd6; background:#f6f8fa;}
+		.tg-old {color:#9a4a12; border-color:#e8c3a6; background:#fdf4ee;}
+		h5[id] {scroll-margin-top:15px; margin-top:22px;}
+		.tg-plat {color:#0b59b3; border-color:#b9cfe8; background:#f1f6fc;}
 	</style>	
   </head>
     
@@ -115,241 +130,248 @@
       <p>Having engaged with many of these resources—some extensively and others as needed for specific projects—I have seen firsthand how they empower users to tackle complex problems efficiently. This page is designed to serve as a reference for those who are looking to deepen their understanding of Python’s ecosystem or discover tools tailored to their research and development goals.</p>
       
       <p>I hope you find this collection both practical and inspiring, as Python continues to enable innovation across diverse fields.</p>   
-            <h5>Web Development</h5>
-                &bull; <a href="https://aiohttp.readthedocs.io/" target="_blank">AIOHTTP</a>: Asynchronous HTTP client/server framework for Python.<br>
-                &bull; <a href="https://bottlepy.org/" target="_blank">Bottle</a>: Simple, fast, and lightweight WSGI micro web framework.<br>
-                &bull; <a href="https://cherrypy.dev/" target="_blank">CherryPy</a>: Minimalist Python web framework with an object-oriented design.<br>        
-                &bull; <a href="https://dash.plotly.com/" target="_blank"><b>Dash</b></a>: Framework for building interactive web applications with Python and Plotly.<br>
-                &bull; <a href="https://www.djangoproject.com/" target="_blank"><b>Django</b></a>: High-level web framework for building secure, scalable web applications quickly.<br>
-                &bull; <a href="https://falcon.readthedocs.io/" target="_blank">Falcon</a>: Minimalist WSGI library for building high-performance REST APIs.<br>
-                &bull; <a href="https://fastapi.tiangolo.com/" target="_blank"><b>FastAPI</b></a>: Modern, high-performance web framework for building APIs.<br>
-                &bull; <a href="https://flask.palletsprojects.com/" target="_blank"><b>Flask</b></a>: Lightweight, modular micro-framework for web development.<br>
-                &bull; <a href="https://flask-restful.readthedocs.io/" target="_blank">Flask-RESTful</a>: Extension for building REST APIs with Flask.<br>
-                &bull; <a href="https://locust.io/" target="_blank">Locust</a>: Load testing tool often used in web development for stress-testing applications.<br>
-                &bull; <a href="https://panel.holoviz.org/" target="_blank">Panel</a>: High-level framework for creating dashboards and web apps with Python.<br>
-                &bull; <a href="https://trypyramid.com/" target="_blank">Pyramid</a>: Flexible and lightweight web application framework.<br>
-                &bull; <a href="https://www.starlette.io/" target="_blank">Starlette</a>: Lightweight ASGI framework/toolkit for building APIs, used by FastAPI.<br>
-                &bull; <a href="https://streamlit.io/" target="_blank"><b>Streamlit</b></a>: Framework for building data-driven web apps quickly and intuitively.<br>
-                &bull; <a href="https://tiddlyweb.com/" target="_blank">TiddlyWeb</a>: Lightweight framework for building RESTful web services.<br>
-                &bull; <a href="https://www.tornadoweb.org/" target="_blank">Tornado</a>: Web server and application framework for asynchronous networking.<br>
-                &bull; <a href="https://twistedmatrix.com/" target="_blank">Twisted</a>: Event-driven network programming library that supports web application development.<br>
-                &bull; <a href="https://www.web2py.com/" target="_blank">Web2Py</a>: Full-stack framework with a focus on ease of use and security.<br>
-            
-            <hr>
+      <p class="ai-reviewed"><b>Last reviewed:</b> December 2026. Every link was checked; projects that are archived or no longer updated are tagged so you can choose actively maintained alternatives.</p>
 
-            <h5>Cloud Development Tools</h5>
-                <b>General Cloud SDKs and Libraries</b><br>
-                &bull; <a href="https://learn.microsoft.com/en-us/python/azure/" target="_blank">Azure SDK for Python</a>: Tools to interact with Azure services and resources programmatically.<br>
-                &bull; <a href="https://boto3.amazonaws.com/v1/documentation/api/latest/index.html" target="_blank">Boto3</a>: Official Python SDK for AWS to automate cloud resource management.<br>
-                &bull; <a href="https://cloudfoundry.org/" target="_blank">Cloud Foundry Python Client</a>: Python libraries for working with Cloud Foundry platforms.</br>
-                &bull; <a href="https://pythonhosted.org/GitPython/" target="_blank">GitPython</a>: Library for interacting with Git repositories directly from Python.</br>
-                &bull; <a href="https://cloud.google.com/python/docs/reference" target="_blank">Google Cloud Python Client</a>: Python library for interacting with Google Cloud Platform APIs.</br>
-                &bull; <a href="https://cloud.ibm.com/apidocs" target="_blank">IBM Cloud SDK for Python</a>: Interact with IBM Cloud services using Python.</br>
-                &bull; <a href="https://docs.openstack.org/python-openstackclient/latest/" target="_blank">OpenStack SDK</a>: Python tools to manage OpenStack cloud infrastructure.</br>
-        
-                <b>Infrastructure as Code (IaC)</b><br>
-                &bull; <a href="https://www.pulumi.com/" target="_blank">Pulumi</a>: Infrastructure as code framework supporting multiple cloud providers.<br>
-                &bull; <a href="https://developer.hashicorp.com/terraform/cdktf" target="_blank">Terraform with Python (CDKTF)</a>: Use Python to define infrastructure using Terraform's CDK.<br>
-                &bull; <a href="https://docs.aws.amazon.com/cdk/latest/guide/work-with-cdk-python.html" target="_blank">AWS CDK</a>: Define AWS infrastructure using Python and deploy with AWS CDK.<br>
-                &bull; <a href="https://github.com/beelit94/python-terraform" target="_blank">Python-Terraform</a>: Python wrapper for managing Terraform configuration and execution.<br>
-                &bull; <a href="https://www.ansible.com/" target="_blank">Ansible</a>: Automation platform for provisioning, configuration, and management.<br>
-                &bull; <a href="https://saltproject.io/" target="_blank">SaltStack</a>: Cloud-native automation and configuration management system.<br>
-                &bull; <a href="https://www.stackstorm.com/" target="_blank">StackStorm</a>: Event-driven automation platform supporting Python workflows.<br>
-        
-                <b>Container and Kubernetes Management</b><br>
-                &bull; <a href="https://docker-py.readthedocs.io/" target="_blank">Docker-py</a>: Python SDK for managing Docker containers and images programmatically.<br>
-                &bull; <a href="https://github.com/kubernetes-client/python" target="_blank">Python Kubernetes</a>: Python client for the Kubernetes API to manage Kubernetes clusters and resources.<br>
-        
-                <b>Serverless Frameworks</b><br>
-                &bull; <a href="https://github.com/Miserlou/Zappa" target="_blank">Zappa</a>: Deploy Python web applications to AWS Lambda with minimal effort.<br>
-                &bull; <a href="https://aws.github.io/chalice/" target="_blank">Chalice</a>: AWS Python serverless microframework for creating Lambda functions.<br>
-                &bull; <a href="https://www.serverless.com/" target="_blank">Serverless Framework</a>: Build serverless applications across multiple cloud providers.<br>
-                &bull; <a href="https://flask.palletsprojects.com/" target="_blank">Flask</a>: Microframework for Python, deployable to serverless platforms.<br>
-        
-                <b>Storage and Databases</b><br>
-                &bull; <a href="https://min.io/" target="_blank">MinIO Python SDK</a>: Interact with MinIO or S3-compatible object storage systems.<br>
-                &bull; <a href="https://pymongo.readthedocs.io/" target="_blank">PyMongo</a>: Python driver for MongoDB databases.<br>
-                &bull; <a href="https://www.sqlalchemy.org/" target="_blank">SQLAlchemy</a>: Database toolkit for working with SQL databases on the cloud.<br>
-                &bull; <a href="https://firebase.google.com/docs/admin/setup/" target="_blank">Firebase Admin SDK</a>: Python SDK for interacting with Firebase services.<br>
-                &bull; <a href="https://aiobotocore.readthedocs.io/" target="_blank">AioBotocore</a>: Async support for AWS services like S3 and DynamoDB in Python.<br>
-        
-                <b>Observability and Monitoring</b><br>
-                &bull; <a href="https://github.com/prometheus/client_python" target="_blank">Prometheus Python Client</a>: Monitor cloud resources and generate custom metrics with Prometheus.<br>
-                &bull; <a href="https://www.datadoghq.com/dg/apm/python-performance-monitoring/" target="_blank">DataDog Python SDK</a>: Track metrics, logs, and traces with the Datadog platform.<br>
-                &bull; <a href="https://elasticsearch-py.readthedocs.io/en/latest/" target="_blank">Elasticsearch Python Client</a>: Interface with Elasticsearch clusters for indexing and querying data.<br>
-                &bull; <a href="https://opentelemetry.io/" target="_blank">OpenTelemetry Python SDK</a>: Distributed tracing and observability for Python cloud applications.<br>
-                &bull; <a href="https://github.com/spulec/moto" target="_blank">Moto</a>: Mock AWS services for unit testing Python applications.<br>
-        
-                <b>Continuous Integration and Deployment (CI/CD)</b><br>
-                &bull; <a href="https://docs.github.com/en/actions/automating-builds-and-tests/about-continuous-integration" target="_blank">GitHub Actions</a>: Automate CI/CD pipelines with GitHub Actions for Python projects.<br>
-                &bull; <a href="https://pybuilder.io/" target="_blank">PyBuilder</a>: Build automation and CI tool for Python projects.<br>
-                &bull; <a href="https://circleci.com/" target="_blank">CircleCI</a>: Continuous integration and deployment for Python applications.<br>
-                &bull; <a href="https://gitlab.com/" target="_blank">GitLab CI/CD</a>: Integrate CI/CD pipelines into GitLab repositories.<br>
-            <hr>
-    
+            <!-- Landscape map: each box links to its section below -->
+            <div class="ai-map" aria-label="Map of the Python ecosystem on this page">
+              <a class="ai-box" href="#essentials"><span class="ai-box-title">Essentials &amp; tooling</span><span class="ai-box-items">uv &middot; Ruff &middot; pytest &middot; Pydantic &middot; Jupyter</span></a>
+              <a class="ai-box" href="#web"><span class="ai-box-title">Web development</span><span class="ai-box-items">Django &middot; Flask &middot; FastAPI &middot; Streamlit &middot; Dash</span></a>
+              <a class="ai-box" href="#data"><span class="ai-box-title">Data &amp; visualization</span><span class="ai-box-items">NumPy &middot; pandas &middot; Polars &middot; DuckDB &middot; Matplotlib</span></a>
+              <a class="ai-box" href="#ml"><span class="ai-box-title">Machine learning</span><span class="ai-box-items">scikit-learn &middot; PyTorch &middot; TensorFlow &middot; JAX &middot; XGBoost</span></a>
+              <a class="ai-box" href="#nlp"><span class="ai-box-title">NLP &amp; AI libraries</span><span class="ai-box-items">Transformers &middot; spaCy &middot; NLTK &middot; Gensim</span></a>
+              <a class="ai-box" href="#science"><span class="ai-box-title">Scientific computing</span><span class="ai-box-items">SciPy &middot; SymPy &middot; Numba &middot; NetworkX &middot; OpenCV</span></a>
+              <a class="ai-box" href="#sat"><span class="ai-box-title">Logic, SAT &amp; combinatorics</span><span class="ai-box-items">Z3 &middot; cvc5 &middot; PySAT &middot; SageMath</span></a>
+              <a class="ai-box" href="#optimization"><span class="ai-box-title">Optimization &amp; OR</span><span class="ai-box-items">OR-Tools &middot; Gurobi &middot; Pyomo &middot; CVXPY &middot; PuLP</span></a>
+              <a class="ai-box" href="#scraping"><span class="ai-box-title">Web scraping</span><span class="ai-box-items">Beautiful Soup &middot; Scrapy &middot; Playwright &middot; Selenium</span></a>
+              <a class="ai-box ai-box-wide" href="#cloud"><span class="ai-box-title">Cloud &amp; DevOps</span><span class="ai-box-items">Boto3 &middot; Azure &amp; Google Cloud SDKs &middot; Pulumi &middot; Ansible &middot; Docker &middot; Kubernetes &middot; SQLAlchemy &middot; OpenTelemetry &middot; CI/CD</span></a>
+            </div>
+            <p class="ai-legend">Tags: <span class="tg tg-old">archived</span> no longer maintained or offered &middot; <span class="tg tg-res">inactive</span> no releases or updates for about two years &middot; <span class="tg tg-plat">platform</span> a hosted product or tool, not a Python library. <b>Bold</b> marks the most widely used tools. For AI models, see <a href="ai_links.html">AI Links</a>.</p>
 
-            <h5>Data Science and Machine Learning</h5>
-                &bull; <a href="https://arviz-devs.github.io/arviz/" target="_blank">ArviZ</a>: Library for exploratory analysis of Bayesian models.<br>
-                &bull; <a href="https://bigml.com/" target="_blank">BigML</a>: Platform for creating and deploying machine learning models at scale.<br>
-                &bull; <a href="https://dash.plotly.com/" target="_blank">Dash</a>: Python framework for building web applications tailored to data visualization.<br>
-
-                &bull; <a href="https://dvc.org/" target="_blank">DVC</a>: Data version control system for machine learning projects.<br>
-                &bull; <a href="https://www.fast.ai/" target="_blank">Fast.ai</a>: High-level deep learning library built on PyTorch for simplifying model training.<br>
-                &bull; <a href="https://www.h2o.ai/" target="_blank">H2O.ai</a>: Open-source platform for scalable machine learning and predictive analytics.<br>
-                &bull; <a href="https://kaggle.com/" target="_blank">Kaggle</a>: Platform for data science competitions, datasets, and community resources.<br>
-
-                &bull; <a href="https://www.knime.com/" target="_blank">KNIME</a>: Open-source platform for creating data science workflows visually.<br>
-                &bull; <a href="https://matplotlib.org/" target="_blank"><b>Matplotlib</b></a>: Library for creating static, interactive, and animated visualizations.<br>
-                &bull; <a href="https://mlflow.org/" target="_blank">MLflow</a>: Platform for managing the lifecycle of machine learning models.<br>
-                &bull; <a href="https://numpy.org/" target="_blank"><b>NumPy</b></a>: Fundamental package for scientific computing with Python.<br>
-                &bull; <a href="https://optuna.org/" target="_blank">Optuna</a>: Framework for hyperparameter optimization in machine learning models.<br>
-
-                &bull; <a href="https://pandas.pydata.org/" target="_blank"><b>Pandas</b></a>: Data manipulation and analysis library.<br>
-                &bull; <a href="https://plotly.com/python/" target="_blank"><b>Plotly</b></a>: Interactive graphing library for creating dashboards and visualizations.<br>
-                &bull; <a href="https://pycaret.org/" target="_blank">PyCaret</a>: Low-code library for automating machine learning workflows.<br>
-                &bull; <a href="https://www.pymc.io/welcome.html" target="_blank">PyMC</a>: Probabilistic programming library for Bayesian modeling and inference.<br>
-
-                &bull; <a href="https://pytorch.org/" target="_blank"><b>PyTorch</b></a>: Framework for deep learning with dynamic computation graphs.<br>
-                &bull; <a href="https://www.rapids.ai/" target="_blank">RAPIDS</a>: Suite of GPU-accelerated libraries for data science and analytics.<br>
-                &bull; <a href="https://scikit-learn.org/" target="_blank"><b>Scikit-learn</b></a>: Machine learning library with tools for classification, regression, and clustering.<br>
-                &bull; <a href="https://seaborn.pydata.org/" target="_blank"><b>Seaborn</b></a>: Statistical data visualization library built on Matplotlib.<br>
-                &bull; <a href="https://www.snowflake.com/" target="_blank">Snowflake</a>: Cloud data platform for managing and analyzing data at scale.<br>
-                &bull; <a href="https://www.statsmodels.org/" target="_blank">Statsmodels</a>: Library for statistical modeling and hypothesis testing.<br>
-                &bull; <a href="https://streamlit.io/" target="_blank">Streamlit</a>: Framework for quickly creating interactive data applications.<br>
-                &bull; <a href="https://www.tableau.com/" target="_blank">Tableau</a>: Data visualization software for creating interactive dashboards and analytics.<br>
-                &bull; <a href="https://www.tensorflow.org/" target="_blank"><b>TensorFlow</b></a>: Open-source library for machine learning and deep learning.<br>
-
-                &bull; <a href="https://wandb.ai/" target="_blank">Weights & Biases</a>: Platform for tracking and visualizing machine learning experiments.<br>
-                &bull; <a href="https://xgboost.readthedocs.io/" target="_blank">XGBoost</a>: Gradient boosting framework for structured data.<br>
-            <hr>
-    
-            <h5>AI and NLP Libraries</h5>
-                &bull; <a href="https://alphafold.ebi.ac.uk/" target="_blank"><b>AlphaFold</b></a>: Deep learning system for predicting protein structures, integrating AI techniques for advanced NLP-based models.<br>
-                &bull; <a href="https://allenai.org/allennlp" target="_blank">AllenNLP</a>: NLP research library built on PyTorch for state-of-the-art modeling.<br>
-                &bull; <a href="https://opennlp.apache.org/" target="_blank">Apache OpenNLP</a>: Toolkit for text processing tasks like tokenization, sentence segmentation, and part-of-speech tagging.<br>
-                &bull; <a href="https://github.com/google-research/bert" target="_blank"><b>BERT</b></a>: Transformer-based model for pretraining and fine-tuning NLP applications.<br>
-                &bull; <a href="https://github.com/coqui-ai/TTS" target="_blank">Coqui TTS</a>: Open-source library for text-to-speech generation using deep learning.<br>
-                &bull; <a href="https://github.com/salesforce/decaNLP" target="_blank">DecaNLP</a>: Toolkit for multitask NLP challenges, including summarization and question answering.<br>
-                &bull; <a href="https://deeppavlov.ai/" target="_blank">DeepPavlov</a>: Conversational AI framework for chatbots and virtual assistants.<br>
-                &bull; <a href="https://ai.meta.com/tools/fairseq/" target="_blank">Fairseq</a>: Meta AI's sequence modeling toolkit for tasks like machine translation.<br>
-                &bull; <a href="https://github.com/facebookresearch/fastText" target="_blank">FastText</a>: Word embedding library for text classification and vectorization.<br>
-                &bull; <a href="https://www.fast.ai/" target="_blank"><b>Fastai</b></a>: High-level deep learning framework that simplifies AI and NLP model training.<br>
-                &bull; <a href="https://github.com/flairNLP/flair" target="_blank">Flair</a>: Simple and powerful NLP library for text classification and named entity recognition.<br>
-                &bull; <a href="https://radimrehurek.com/gensim/" target="_blank">Gensim</a>: Topic modeling and document similarity library.<br>
-                &bull; <a href="https://huggingface.co/transformers/" target="_blank"><b>Hugging Face Transformers</b></a>: Library for state-of-the-art NLP using transformer models like BERT and GPT.<br>
-                &bull; <a href="https://github.com/huggingface/datasets" target="_blank"><b>Hugging Face Datasets</b></a>: Library of NLP datasets ready for use with machine learning models.<br>
-                &bull; <a href="https://keras.io/" target="_blank"><b>Keras</b></a>: High-level API for building deep learning models, including those for NLP tasks.<br>
-                &bull; <a href="https://keras.io/api/keras_nlp/" target="_blank">KerasNLP</a>: Specialized library under Keras for building and fine-tuning NLP models.<br>
-                &bull; <a href="https://github.com/facebookresearch/LASER" target="_blank">LASER</a>: Multilingual sentence embeddings library by Facebook AI Research.<br>
-                &bull; <a href="https://www.nltk.org/" target="_blank"><b>NLTK</b></a>: Comprehensive library for natural language processing tasks.<br>
-                &bull; <a href="https://opennmt.net/" target="_blank">OpenNMT</a>: Neural machine translation and sequence learning framework.<br>
-                &bull; <a href="https://www.gymlibrary.dev/" target="_blank">OpenAI Gym</a>: Toolkit for reinforcement learning algorithms.<br>
-                &bull; <a href="https://prodi.gy/" target="_blank">Prodigy</a>: Annotation tool for quickly creating labeled datasets for AI and NLP tasks.<br>
-                &bull; <a href="https://pytorch.org/" target="_blank"><b>PyTorch</b></a>: Dynamic deep learning framework with extensive NLP support.<br>
-                &bull; <a href="https://rasa.com/" target="_blank">Rasa</a>: Framework for building conversational AI and chatbots with natural language understanding.<br>
-                &bull; <a href="https://github.com/UKPLab/sentence-transformers" target="_blank">SentenceTransformers</a>: Framework for embedding and comparing text using pretrained transformer models.<br>
-                &bull; <a href="https://spacy.io/" target="_blank"><b>SpaCy</b></a>: NLP library for text processing and named entity recognition.<br>
-                &bull; <a href="https://www.tensorflow.org/" target="_blank"><b>TensorFlow</b></a>: Framework for deep learning, including AI and NLP applications.<br>
+            <h5 id="essentials">Python essentials and tooling</h5>
                 <hr>
-            
-            <!--
-            <h5>Automation and Orchestration Tools</h5>
+                &bull; <a href="https://github.com/astral-sh/uv" target="_blank"><b>uv</b></a>: Very fast package and project manager (replaces pip, virtualenv and more).<br>
+                &bull; <a href="https://github.com/astral-sh/ruff" target="_blank">Ruff</a>: Very fast linter and code formatter.<br>
+                &bull; <a href="https://github.com/pytest-dev/pytest" target="_blank"><b>pytest</b></a>: The standard testing framework.<br>
+                &bull; <a href="https://github.com/pydantic/pydantic" target="_blank">Pydantic</a>: Data validation using Python type hints.<br>
+                &bull; <a href="https://github.com/jupyterlab/jupyterlab" target="_blank"><b>JupyterLab</b></a>: Interactive notebooks for code, data and documentation.<br>
+                &bull; <a href="https://github.com/psf/requests" target="_blank"><b>Requests</b></a>: Simple, elegant HTTP library.<br>
+                &bull; <a href="https://gitpython.readthedocs.io/" target="_blank">GitPython</a>: Work with Git repositories from Python.<br>
+                <hr>
 
-            &bull; <a href="https://airflow.apache.org/" target="_blank">Airflow</a>: Workflow orchestration and scheduling tool for pipelines.<br>
-            &bull; <a href="https://www.ansible.com/" target="_blank">Ansible</a>: Automation tool for configuration management and orchestration.<br>
-            &bull; <a href="https://azure.microsoft.com/en-us/services/devops/" target="_blank">Azure DevOps</a>: Tools for CI/CD, version control, and collaborative software development.<br>
-            &bull; <a href="https://www.elastic.co/beats/" target="_blank">Beats</a>: Lightweight data shippers for collecting logs, metrics, and other data from various systems.<br>
-            &bull; <a href="https://circleci.com/" target="_blank">CircleCI</a>: Continuous integration and delivery (CI/CD) platform.<br>
-            &bull; <a href="https://www.hashicorp.com/products/consul" target="_blank">Consul</a>: Tool for service discovery, configuration, and segmentation for dynamic infrastructure.<br>
-            &bull; <a href="https://docker-py.readthedocs.io/" target="_blank">Docker-Py</a>: Docker SDK for Python.<br>
-            &bull; <a href="https://www.fabfile.org/" target="_blank">Fabric</a>: Python library for remote server automation and deployment.<br>
-            &bull; <a href="https://gitlab.com/" target="_blank">GitLab CI/CD</a>: Built-in CI/CD capabilities in GitLab for automating testing and deployment pipelines.<br>
-            &bull; <a href="https://grafana.com/" target="_blank">Grafana</a>: Visualization and analytics platform for monitoring metrics from Prometheus and other data sources.<br>
-            &bull; <a href="https://helm.sh/" target="_blank">Helm</a>: Kubernetes package manager to simplify application deployment and management.<br>
-            &bull; <a href="https://www.pyinvoke.org/" target="_blank">Invoke</a>: Task execution and command automation tool.<br>
-            &bull; <a href="https://jenkins.io/" target="_blank">Jenkins</a>: Open-source automation server for building, testing, and deploying software projects.<br>
-            &bull; <a href="https://kubernetes.io/" target="_blank">Kubernetes</a>: Open-source system for automating deployment, scaling, and management of containerized applications.<br>
-            &bull; <a href="https://prometheus.io/" target="_blank">Prometheus</a>: Open-source systems monitoring and alerting toolkit.<br>
-            &bull; <a href="https://www.puppet.com/" target="_blank">Puppet</a>: Automation platform for delivering, operating, and securing software across infrastructure.<br>
-            &bull; <a href="https://saltproject.io/" target="_blank">SaltStack</a>: Infrastructure automation and configuration management system.<br>
-            &bull; <a href="https://terraform.io/" target="_blank">Terraform</a>: Infrastructure as Code (IaC) tool for building, changing, and managing cloud infrastructure.<br>
-            &bull; <a href="https://travis-ci.org/" target="_blank">Travis CI</a>: Continuous integration service to build and test software projects hosted on GitHub.<br>
-            &bull; <a href="https://www.vagrantup.com/" target="_blank">Vagrant</a>: Tool for building and managing virtualized development environments.<br>
-            <br>
-            -->
+            <h5 id="web">Web development</h5>
+                <hr>
+                <b>Web frameworks</b><br>
+                &bull; <a href="https://aiohttp.readthedocs.io/" target="_blank">AIOHTTP</a>: Asynchronous HTTP client/server framework.<br>
+                &bull; <a href="https://bottlepy.org/" target="_blank">Bottle</a>: Simple, fast, lightweight WSGI micro framework.<br>
+                &bull; <a href="https://cherrypy.dev/" target="_blank">CherryPy</a>: Minimalist object-oriented web framework.<br>
+                &bull; <a href="https://www.djangoproject.com/" target="_blank"><b>Django</b></a>: High-level framework for secure, scalable web applications.<br>
+                &bull; <a href="https://falcon.readthedocs.io/" target="_blank">Falcon</a>: Minimalist framework for high-performance REST APIs.<br>
+                &bull; <a href="https://fastapi.tiangolo.com/" target="_blank"><b>FastAPI</b></a>: Modern, high-performance framework for building APIs.<br>
+                &bull; <a href="https://flask.palletsprojects.com/" target="_blank"><b>Flask</b></a>: Lightweight, modular micro framework (also deployable to serverless platforms).<br>
+                &bull; <a href="https://flask-restful.readthedocs.io/" target="_blank">Flask-RESTful</a>: Extension for building REST APIs with Flask.<br>
+                &bull; <a href="https://trypyramid.com/" target="_blank">Pyramid</a>: Flexible, lightweight web framework.<br>
+                &bull; <a href="https://starlette.dev/" target="_blank">Starlette</a>: Lightweight ASGI toolkit; the foundation of FastAPI.<br>
+                &bull; <a href="https://tiddlyweb.com/" target="_blank">TiddlyWeb</a>: Lightweight framework for RESTful web services.<br>
+                &bull; <a href="https://www.tornadoweb.org/" target="_blank">Tornado</a>: Web server and framework for asynchronous networking.<br>
+                &bull; <a href="https://twistedmatrix.com/" target="_blank">Twisted</a>: Event-driven networking engine.<br>
+                &bull; <a href="https://www.web2py.com/" target="_blank">Web2Py</a>: Full-stack framework focused on ease of use and security (its authors' newer framework is <a href="https://github.com/web2py/py4web" target="_blank">py4web</a>).<br>
+                <hr>
+                <b>Data apps and dashboards</b><br>
+                &bull; <a href="https://dash.plotly.com/" target="_blank"><b>Dash</b></a>: Interactive web apps with Python and Plotly.<br>
+                &bull; <a href="https://panel.holoviz.org/" target="_blank">Panel</a>: Dashboards and web apps from Python, notebooks or scripts.<br>
+                &bull; <a href="https://streamlit.io/" target="_blank"><b>Streamlit</b></a>: Data-driven web apps in a few lines of Python.<br>
+                <hr>
+                <b>Load testing</b><br>
+                &bull; <a href="https://locust.io/" target="_blank">Locust</a>: Load testing in plain Python.<br>
+                <hr>
 
-          <!---->
-            <h5>Scientific Computing</h5>
-                &bull; <a href="https://www.astropy.org/" target="_blank">Astropy</a>: Tools and libraries for astronomy and astrophysical research.<br>
-                &bull; <a href="https://cython.org/" target="_blank">Cython</a>: Optimized static compiler for Python to speed up computational-heavy code.<br>
-                &bull; <a href="https://fenicsproject.org/" target="_blank">FEniCS</a>: Library for solving partial differential equations using finite element methods.<br>
-                &bull; <a href="https://www.gdal.org/" target="_blank">GDAL</a>: Library for geospatial data analysis and computation.<br>
-                &bull; <a href="https://www.h5py.org/" target="_blank">H5Py</a>: Interface for working with HDF5 files for managing large amounts of scientific data.<br>
-                &bull; <a href="https://itk.org/" target="_blank">ITK (Insight Toolkit)</a>: Library for image analysis and medical image processing.<br>
-                &bull; <a href="https://julia.org/" target="_blank">Julia</a>: While not Python-specific, Julia integrates well with Python for high-performance scientific computing tasks.<br>
-                &bull; <a href="https://mpi4py.readthedocs.io/" target="_blank">MPI for Python (mpi4py)</a>: MPI bindings for parallel programming in Python.<br>
-                &bull; <a href="https://matplotlib.org/" target="_blank">Matplotlib</a>: Visualization library for creating plots, charts, and other graphical representations of data.<br>
-                &bull; <a href="https://networkx.github.io/" target="_blank">NetworkX</a>: Python library for studying complex networks and graph-based computations.<br>
-                &bull; <a href="https://numba.pydata.org/" target="_blank">Numba</a>: JIT compiler for Python to speed up numerical computations using LLVM.<br>
-                &bull; <a href="https://numpy.org/" target="_blank">NumPy</a>: Core library for numerical computations, offering array manipulation and mathematical functions.<br>
-                &bull; <a href="https://opencv.org/" target="_blank">OpenCV</a>: Library for computer vision, often used in scientific imaging tasks.<br>
-                &bull; <a href="https://www.openfoam.com/" target="_blank">OpenFOAM</a>: Open-source framework for computational fluid dynamics, often interfaced with Python.<br>
-                &bull; <a href="https://petsc.org/release/" target="_blank">PETSc</a>: Toolkit for solving scientific computation problems involving PDEs and linear algebra.<br>
-                &bull; <a href="https://www.quantlib.org/" target="_blank">QuantLib</a>: Library for quantitative finance with applications in scientific computation.<br>
-                &bull; <a href="https://scipy.org/" target="_blank">SciPy</a>: Library for advanced mathematical, scientific, and engineering computations.<br>
-                &bull; <a href="https://sympy.org/" target="_blank">SymPy</a>: Library for symbolic mathematics and algebraic manipulation.<br>
-                &bull; <a href="https://zarr.readthedocs.io/" target="_blank">Zarr</a>: Library for parallel, chunked storage of N-dimensional arrays for scientific data.<br>
-            <hr>
+            <h5 id="data">Data analysis and visualization</h5>
+                <hr>
+                &bull; <a href="https://numpy.org/" target="_blank"><b>NumPy</b></a>: Fundamental package for arrays and numerical computing.<br>
+                &bull; <a href="https://pandas.pydata.org/" target="_blank"><b>pandas</b></a>: Data manipulation and analysis with DataFrames.<br>
+                &bull; <a href="https://github.com/pola-rs/polars" target="_blank"><b>Polars</b></a>: Fast DataFrame library written in Rust.<br>
+                &bull; <a href="https://github.com/duckdb/duckdb" target="_blank">DuckDB</a>: In-process SQL database for analytics, works directly on DataFrames and files.<br>
+                &bull; <a href="https://github.com/dask/dask" target="_blank">Dask</a>: Parallel computing that scales NumPy and pandas workflows.<br>
+                &bull; <a href="https://www.statsmodels.org/" target="_blank">Statsmodels</a>: Statistical modeling and hypothesis testing.<br>
+                &bull; <a href="https://matplotlib.org/" target="_blank"><b>Matplotlib</b></a>: Static, interactive and animated visualizations.<br>
+                &bull; <a href="https://seaborn.pydata.org/" target="_blank"><b>Seaborn</b></a>: Statistical visualization built on Matplotlib.<br>
+                &bull; <a href="https://plotly.com/python/" target="_blank"><b>Plotly</b></a>: Interactive charts and dashboards.<br>
+                <hr>
+                <b>Data platforms used with Python</b><br>
+                &bull; <a href="https://www.snowflake.com/" target="_blank">Snowflake</a> <span class="tg tg-plat">platform</span>: Cloud data platform.<br>
+                &bull; <a href="https://www.tableau.com/" target="_blank">Tableau</a> <span class="tg tg-plat">platform</span>: Interactive dashboards and analytics.<br>
+                &bull; <a href="https://kaggle.com/" target="_blank">Kaggle</a> <span class="tg tg-plat">platform</span>: Data science competitions, datasets and notebooks.<br>
+                &bull; <a href="https://www.knime.com/" target="_blank">KNIME</a> <span class="tg tg-plat">platform</span>: Visual data science workflows.<br>
+                <hr>
 
-            <h5>SAT Solvers and SMT Tools</h5>
-              &bull; <a href="https://cvc5.github.io/" target="_blank">CVC5</a>: A high-performance SMT solver with Python bindings, ideal for formal verification and symbolic reasoning tasks.<br>
-              &bull; <a href="https://pypi.org/project/pycosat/" target="_blank">PycoSAT</a>: Python bindings for PicoSAT, a fast SAT solver for Boolean satisfiability problems.<br>
-              &bull; <a href="https://pysathq.github.io/" target="_blank">PySAT</a>: A toolkit for SAT solving and combinatorial problem-solving, supporting multiple SAT solvers like MiniSat and Glucose.<br>
-              &bull; <a href="https://pysmt.readthedocs.io/" target="_blank">PySMT</a>: A Python library providing a unified interface to SMT solvers like Z3, CVC4, and Yices.<br>
-              &bull; <a href="https://github.com/Z3Prover/z3" target="_blank">Z3 Solver</a>: A powerful SMT and SAT solver with Python bindings, supporting linear arithmetic, bit-vectors, and arrays.<br>
-              <hr>
+            <h5 id="ml">Machine learning and deep learning</h5>
+                <hr>
+                <b>Libraries and frameworks</b><br>
+                &bull; <a href="https://scikit-learn.org/" target="_blank"><b>scikit-learn</b></a>: Classification, regression, clustering and more.<br>
+                &bull; <a href="https://xgboost.readthedocs.io/" target="_blank"><b>XGBoost</b></a>: Gradient boosting for structured data.<br>
+                &bull; <a href="https://github.com/lightgbm-org/LightGBM" target="_blank">LightGBM</a>: Fast, memory-efficient gradient boosting.<br>
+                &bull; <a href="https://pytorch.org/" target="_blank"><b>PyTorch</b></a>: Deep learning with dynamic computation graphs.<br>
+                &bull; <a href="https://www.tensorflow.org/" target="_blank"><b>TensorFlow</b></a>: End-to-end platform for machine learning.<br>
+                &bull; <a href="https://keras.io/" target="_blank"><b>Keras</b></a>: High-level deep learning API (runs on JAX, PyTorch or TensorFlow).<br>
+                &bull; <a href="https://github.com/jax-ml/jax" target="_blank">JAX</a>: NumPy-style arrays with automatic differentiation and GPU/TPU compilation.<br>
+                &bull; <a href="https://www.fast.ai/" target="_blank">fast.ai</a>: High-level deep learning library on PyTorch, with free courses.<br>
+                &bull; <a href="https://github.com/pycaret/pycaret" target="_blank">PyCaret</a>: Low-code AutoML library.<br>
+                &bull; <a href="https://optuna.org/" target="_blank">Optuna</a>: Hyperparameter optimization.<br>
+                &bull; <a href="https://www.pymc.io/" target="_blank">PyMC</a>: Probabilistic programming and Bayesian inference.<br>
+                &bull; <a href="https://arviz-devs.github.io/arviz/" target="_blank">ArviZ</a>: Exploratory analysis of Bayesian models.<br>
+                &bull; <a href="https://gymnasium.farama.org/" target="_blank">Gymnasium</a>: Standard API for reinforcement learning environments (successor to OpenAI Gym).<br>
+                &bull; <a href="https://rapids.ai/" target="_blank">RAPIDS</a>: GPU-accelerated data science libraries, from NVIDIA.<br>
+                &bull; <a href="https://github.com/ray-project/ray" target="_blank">Ray</a>: Distributed computing for scaling Python and ML workloads.<br>
+                <hr>
+                <b>MLOps and experiment tracking</b><br>
+                &bull; <a href="https://mlflow.org/" target="_blank">MLflow</a>: Managing the machine learning lifecycle.<br>
+                &bull; <a href="https://dvc.org/" target="_blank">DVC</a>: Data and model version control.<br>
+                &bull; <a href="https://wandb.ai/" target="_blank">Weights &amp; Biases</a>: Experiment tracking and visualization.<br>
+                <hr>
+                <b>ML platforms</b><br>
+                &bull; <a href="https://www.h2o.ai/" target="_blank">H2O.ai</a> <span class="tg tg-plat">platform</span>: Open-source and enterprise machine learning.<br>
+                &bull; <a href="https://bigml.com/" target="_blank">BigML</a> <span class="tg tg-plat">platform</span>: Creating and deploying machine learning models.<br>
+                <hr>
 
-              <h5>Combinatorial Design Tools</h5>
-              &bull; <a href="https://networkx.org/" target="_blank">NetworkX</a>: A library for creating and analyzing combinatorial structures, such as block designs, through graph representations.<br>
-              &bull; <a href="https://www.sagemath.org/" target="_blank">SageMath</a>: Comprehensive software for advanced combinatorial designs, such as block designs, t-designs, and Latin squares.<br>
-              &bull; <a href="https://scipy.org/" target="_blank">SciPy</a>: Includes tools for Latin Hypercube Sampling (LHS) and other statistical methods for experimental designs.<br>
-              &bull; <a href="https://www.sympy.org/" target="_blank">SymPy</a>: Symbolic mathematics library with utilities for combinatorics, including permutations, combinations, and partitions.<br>
-              <hr>
+            <h5 id="nlp">NLP and AI libraries</h5>
+                <hr>
+                &bull; <a href="https://huggingface.co/docs/transformers" target="_blank"><b>Hugging Face Transformers</b></a>: Pre-trained models for text, vision and audio.<br>
+                &bull; <a href="https://github.com/huggingface/datasets" target="_blank"><b>Hugging Face Datasets</b></a>: Ready-to-use datasets for machine learning.<br>
+                &bull; <a href="https://github.com/huggingface/sentence-transformers" target="_blank">Sentence Transformers</a>: Text embeddings, semantic search and reranking.<br>
+                &bull; <a href="https://spacy.io/" target="_blank"><b>spaCy</b></a>: Industrial-strength NLP and named entity recognition.<br>
+                &bull; <a href="https://www.nltk.org/" target="_blank"><b>NLTK</b></a>: Comprehensive toolkit for classic NLP tasks.<br>
+                &bull; <a href="https://radimrehurek.com/gensim/" target="_blank">Gensim</a>: Topic modeling and document similarity.<br>
+                &bull; <a href="https://github.com/flairNLP/flair" target="_blank">Flair</a>: Text classification and named entity recognition.<br>
+                &bull; <a href="https://keras.io/keras_hub/" target="_blank">KerasHub</a>: Pre-trained models for Keras (formerly KerasNLP).<br>
+                &bull; <a href="https://opennmt.net/" target="_blank">OpenNMT</a>: Neural machine translation and sequence learning.<br>
+                &bull; <a href="https://opennlp.apache.org/" target="_blank">Apache OpenNLP</a>: Tokenization, sentence detection and tagging (a Java toolkit).<br>
+                &bull; <a href="https://rasa.com/" target="_blank">Rasa</a>: Framework for conversational AI and chatbots.<br>
+                &bull; <a href="https://prodi.gy/" target="_blank">Prodigy</a>: Annotation tool for creating labeled datasets.<br>
+                &bull; <a href="https://github.com/idiap/coqui-ai-TTS" target="_blank">Coqui TTS</a>: Text-to-speech toolkit (community fork maintained by the Idiap Research Institute).<br>
+                &bull; <a href="https://github.com/deeppavlov/DeepPavlov" target="_blank">DeepPavlov</a> <span class="tg tg-res">inactive</span>: Framework for chatbots and dialogue systems.<br>
+                &bull; <a href="https://github.com/facebookresearch/fastText" target="_blank">fastText</a> <span class="tg tg-old">archived</span>: Word vectors and text classification, from Meta (archived 2024).<br>
+                &bull; <a href="https://github.com/facebookresearch/fairseq" target="_blank">Fairseq</a> <span class="tg tg-old">archived</span>: Meta's sequence modeling toolkit for translation and more.<br>
+                &bull; <a href="https://github.com/facebookresearch/LASER" target="_blank">LASER</a> <span class="tg tg-old">archived</span>: Multilingual sentence embeddings, from Meta.<br>
+                &bull; <a href="https://github.com/google-research/bert" target="_blank">BERT</a> <span class="tg tg-old">archived</span>: Google's original BERT code and models (use Transformers for BERT today).<br>
+                &bull; <a href="https://github.com/allenai/allennlp" target="_blank">AllenNLP</a> <span class="tg tg-old">archived</span>: NLP research library on PyTorch (archived 2022).<br>
+                &bull; <a href="https://github.com/salesforce/decaNLP" target="_blank">DecaNLP</a> <span class="tg tg-old">archived</span>: Multitask NLP benchmark, from Salesforce.<br>
+                <hr>
 
-              <h5>Optimization and Operations Research (OR) Tools</h5>
-              &bull; <a href="https://www.gurobi.com/" target="_blank">Gurobi Optimizer</a>: A solver for linear programming (LP), mixed-integer programming (MIP), and combinatorial optimization.<br>
-              &bull; <a href="https://numba.pydata.org/" target="_blank">Numba</a>: JIT compiler for Python that speeds up numerical and optimization-related computations.<br>
-              &bull; <a href="https://developers.google.com/optimization" target="_blank">OR-Tools</a>: A suite of tools for combinatorial optimization, constraint programming, and linear programming, developed by Google.<br>
-              &bull; <a href="https://coin-or.github.io/pulp/" target="_blank">PuLP</a>: A library for linear and integer programming problems, with an intuitive Python interface.<br>
-              &bull; <a href="https://qiskit.org/" target="_blank">Qiskit</a>: Primarily for quantum computing. It includes optimization libraries for solving combinatorial problems using quantum methods.<br>
-              &bull; <a href="https://www.scipy.org/" target="_blank">SciPy</a>: Includes modules for optimization, root finding, and linear algebra.<br>
-              <hr>
+            <h5 id="science">Scientific computing</h5>
+                <hr>
+                &bull; <a href="https://scipy.org/" target="_blank"><b>SciPy</b></a>: Optimization, integration, linear algebra, statistics and more.<br>
+                &bull; <a href="https://sympy.org/" target="_blank"><b>SymPy</b></a>: Symbolic mathematics, including combinatorics (permutations, partitions).<br>
+                &bull; <a href="https://numba.pydata.org/" target="_blank">Numba</a>: JIT compiler that speeds up numerical Python code.<br>
+                &bull; <a href="https://cython.org/" target="_blank">Cython</a>: Compile Python-like code to C for speed.<br>
+                &bull; <a href="https://mpi4py.readthedocs.io/" target="_blank">mpi4py</a>: MPI bindings for parallel programming.<br>
+                &bull; <a href="https://www.h5py.org/" target="_blank">h5py</a>: Reading and writing HDF5 data files.<br>
+                &bull; <a href="https://zarr.readthedocs.io/" target="_blank">Zarr</a>: Chunked, compressed storage for N-dimensional arrays.<br>
+                &bull; <a href="https://networkx.org/" target="_blank"><b>NetworkX</b></a>: Graphs and networks, including combinatorial structures.<br>
+                &bull; <a href="https://opencv.org/" target="_blank">OpenCV</a>: Computer vision and image processing.<br>
+                &bull; <a href="https://itk.org/" target="_blank">ITK</a>: Medical and scientific image analysis.<br>
+                &bull; <a href="https://gdal.org/" target="_blank">GDAL</a>: Reading and transforming geospatial data.<br>
+                &bull; <a href="https://www.astropy.org/" target="_blank">Astropy</a>: Astronomy and astrophysics.<br>
+                &bull; <a href="https://fenicsproject.org/" target="_blank">FEniCS</a>: Solving partial differential equations with finite elements.<br>
+                &bull; <a href="https://petsc.org/release/" target="_blank">PETSc</a>: Scalable solvers for PDEs and linear algebra (Python bindings: petsc4py).<br>
+                &bull; <a href="https://www.quantlib.org/" target="_blank">QuantLib</a>: Quantitative finance.<br>
+                &bull; <a href="https://github.com/google-deepmind/alphafold" target="_blank">AlphaFold</a>: Open-source code for protein structure prediction, from Google DeepMind (<a href="https://alphafold.ebi.ac.uk/" target="_blank">structure database</a>).<br>
+                &bull; <a href="https://www.openfoam.com/" target="_blank">OpenFOAM</a>: Computational fluid dynamics (a C++ toolkit, often scripted from Python).<br>
+                &bull; <a href="https://julialang.org/" target="_blank">Julia</a>: A separate language for high-performance computing that interoperates with Python.<br>
+                <hr>
 
-            <h5>Web Scraping</h5>
-                &bull; <a href="https://www.apify.com/" target="_blank">Apify</a>: Platform for building, running, and sharing web scraping and automation tools.<br>
-                &bull; <a href="https://github.com/justcoding121/awesome-web-scraping" target="_blank">Awesome Web Scraping</a>: A curated list of web scraping libraries, tools, and frameworks.<br>
-            
-                &bull; <a href="https://www.crummy.com/software/BeautifulSoup/" target="_blank">Beautiful Soup</a>: HTML and XML parsing library for web scraping.<br>
-                &bull; <a href="https://github.com/JinnLynn/gena" target="_blank">Gerapy</a>: Distributed crawling and scraping management framework, based on Scrapy.<br>
+            <h5 id="sat">Logic, SAT and combinatorics</h5>
+                <hr>
+                <b>SAT and SMT solvers</b><br>
+                &bull; <a href="https://github.com/Z3Prover/z3" target="_blank"><b>Z3</b></a>: SMT and SAT solver with Python bindings (arithmetic, bit-vectors, arrays).<br>
+                &bull; <a href="https://cvc5.github.io/" target="_blank">cvc5</a>: High-performance SMT solver with Python bindings.<br>
+                &bull; <a href="https://pysathq.github.io/" target="_blank">PySAT</a>: Toolkit for SAT solving with MiniSat, Glucose, CaDiCaL and more.<br>
+                &bull; <a href="https://pysmt.readthedocs.io/" target="_blank">PySMT</a>: One interface to many SMT solvers (Z3, cvc5, Yices).<br>
+                &bull; <a href="https://pypi.org/project/pycosat/" target="_blank">pycosat</a>: Python bindings for the PicoSAT solver.<br>
+                <hr>
+                <b>Combinatorics and designs</b><br>
+                &bull; <a href="https://www.sagemath.org/" target="_blank"><b>SageMath</b></a>: Comprehensive mathematics system, with block designs, t-designs and Latin squares.<br>
+                &bull; See also <a href="#science">SymPy</a> (permutations, partitions), <a href="#science">NetworkX</a> (graphs) and SciPy (Latin hypercube sampling).<br>
+                <hr>
 
-                &bull; <a href="https://grablib.org/" target="_blank">Grab</a>: Web scraping framework with robust error handling and user agent control.<br>
-                &bull; <a href="https://github.com/mher/locust" target="_blank">Locust</a>: Performance testing tool often used for simulating web scraping scenarios.<br>
-                &bull; <a href="https://lxml.de/" target="_blank">lxml</a>: High-performance XML and HTML parser for efficient web scraping.<br>
-                &bull; <a href="https://mechanicalsoup.readthedocs.io/" target="_blank">MechanicalSoup</a>: Library for automating interactions with websites, based on Beautiful Soup.<br>
-                &bull; <a href="https://www.octoparse.com/" target="_blank">Octoparse</a>: No-code web scraping tool for beginners and professionals.<br>
-                &bull; <a href="https://parsehub.com/" target="_blank">ParseHub</a>: Visual web scraping tool for extracting data from websites without coding.<br>
+            <h5 id="optimization">Optimization and operations research</h5>
+                <hr>
+                &bull; <a href="https://developers.google.com/optimization" target="_blank"><b>OR-Tools</b></a>: Constraint programming (CP-SAT), routing and linear programming, from Google.<br>
+                &bull; <a href="https://www.gurobi.com/" target="_blank"><b>Gurobi</b></a>: Commercial solver for LP, MIP and more.<br>
+                &bull; <a href="https://github.com/Pyomo/pyomo" target="_blank">Pyomo</a>: Modeling language for optimization problems.<br>
+                &bull; <a href="https://github.com/cvxpy/cvxpy" target="_blank">CVXPY</a>: Modeling language for convex optimization.<br>
+                &bull; <a href="https://coin-or.github.io/pulp/" target="_blank">PuLP</a>: Simple modeling of linear and integer programs.<br>
+                &bull; <a href="https://github.com/ERGO-Code/HiGHS" target="_blank">HiGHS</a>: Open-source LP and MIP solver (Python interface: highspy).<br>
+                &bull; <a href="https://github.com/scipopt/PySCIPOpt" target="_blank">PySCIPOpt</a>: Python interface to the SCIP solver.<br>
+                &bull; <a href="https://www.ibm.com/quantum/qiskit" target="_blank">Qiskit</a>: Quantum computing SDK, including quantum optimization methods, from IBM.<br>
+                &bull; See also <a href="#science">SciPy</a> (scipy.optimize) and <a href="#science">Numba</a> for speeding up custom solvers.<br>
+                <hr>
 
-                &bull; <a href="https://playwright.dev/python/" target="_blank">Playwright</a>: Library for automating web browsers for scraping and testing.<br>
-                &bull; <a href="https://pyppeteer.github.io/pyppeteer/" target="_blank">Pyppeteer</a>: Python port of Puppeteer for controlling headless browsers for scraping.<br>
-                &bull; <a href="https://github.com/scrapy/pyspider" target="_blank">PySpider</a>: Powerful web crawling system with a user-friendly web interface.<br>
+            <h5 id="scraping">Web scraping and browser automation</h5>
+                <hr>
+                &bull; <a href="https://www.crummy.com/software/BeautifulSoup/" target="_blank"><b>Beautiful Soup</b></a>: HTML and XML parsing.<br>
+                &bull; <a href="https://lxml.de/" target="_blank">lxml</a>: High-performance XML and HTML parser.<br>
+                &bull; <a href="https://docs.scrapy.org/" target="_blank"><b>Scrapy</b></a>: Web crawling and scraping framework.<br>
+                &bull; <a href="https://github.com/Gerapy/Gerapy" target="_blank">Gerapy</a>: Distributed crawler management, based on Scrapy.<br>
+                &bull; <a href="https://mechanicalsoup.readthedocs.io/" target="_blank">MechanicalSoup</a>: Automating website interactions, based on Beautiful Soup.<br>
+                &bull; <a href="https://playwright.dev/python/" target="_blank"><b>Playwright</b></a>: Browser automation for scraping and testing.<br>
+                &bull; <a href="https://www.selenium.dev/" target="_blank">Selenium</a>: Browser automation for web applications.<br>
+                &bull; <a href="https://github.com/lorien/grab" target="_blank">Grab</a>: Scraping framework with error handling and user-agent control.<br>
+                &bull; <a href="https://pyppeteer.github.io/pyppeteer/" target="_blank">Pyppeteer</a> <span class="tg tg-res">inactive</span>: Python port of Puppeteer (Playwright is the usual choice today).<br>
+                &bull; <a href="https://github.com/psf/requests-html" target="_blank">Requests-HTML</a> <span class="tg tg-res">inactive</span>: HTML parsing with JavaScript rendering.<br>
+                &bull; <a href="https://github.com/binux/pyspider" target="_blank">PySpider</a> <span class="tg tg-old">archived</span>: Crawler system with a web interface.<br>
+                &bull; <a href="https://github.com/lorien/awesome-web-scraping" target="_blank">Awesome Web Scraping</a>: Curated list of scraping libraries and tools.<br>
+                <hr>
+                <b>Hosted scraping tools</b><br>
+                &bull; <a href="https://apify.com/" target="_blank">Apify</a> <span class="tg tg-plat">platform</span>: Building, running and sharing scrapers.<br>
+                &bull; <a href="https://www.octoparse.com/" target="_blank">Octoparse</a> <span class="tg tg-plat">platform</span>: No-code web scraping.<br>
+                &bull; <a href="https://parsehub.com/" target="_blank">ParseHub</a> <span class="tg tg-plat">platform</span>: Visual web scraping without code.<br>
+                <hr>
 
-                &bull; <a href="https://github.com/psf/requests" target="_blank">Requests</a>: Simple HTTP library for making GET/POST requests, often used for scraping APIs.<br>
-                &bull; <a href="https://requests-html.kennethreitz.org/" target="_blank">Requests-HTML</a>: Simplifies HTML parsing and scraping with dynamic JavaScript rendering.<br>
-
-                &bull; <a href="https://scrapy.org/" target="_blank">Scrapy</a>: Web crawling and scraping framework.<br>
-                &bull; <a href="https://www.selenium.dev/" target="_blank">Selenium</a>: Automation tool for web applications; supports web scraping.<br>
-            <hr>
-
+            <h5 id="cloud">Cloud and DevOps</h5>
+                <hr>
+                <b>Cloud SDKs</b><br>
+                &bull; <a href="https://boto3.amazonaws.com/v1/documentation/api/latest/index.html" target="_blank"><b>Boto3</b></a>: Official AWS SDK for Python.<br>
+                &bull; <a href="https://aiobotocore.readthedocs.io/" target="_blank">aiobotocore</a>: Async access to AWS services such as S3 and DynamoDB.<br>
+                &bull; <a href="https://learn.microsoft.com/en-us/python/azure/" target="_blank">Azure SDK for Python</a>: Work with Azure services.<br>
+                &bull; <a href="https://cloud.google.com/python/docs/reference" target="_blank">Google Cloud Python Client</a>: Work with Google Cloud APIs.<br>
+                &bull; <a href="https://cloud.ibm.com/docs?tab=api-docs" target="_blank">IBM Cloud SDKs</a>: Work with IBM Cloud services.<br>
+                &bull; <a href="https://docs.openstack.org/python-openstackclient/latest/" target="_blank">OpenStack client</a>: Manage OpenStack cloud infrastructure.<br>
+                &bull; <a href="https://www.cloudfoundry.org/" target="_blank">Cloud Foundry</a> <span class="tg tg-plat">platform</span>: Open-source cloud application platform.<br>
+                <hr>
+                <b>Infrastructure as code and automation</b><br>
+                &bull; <a href="https://www.pulumi.com/" target="_blank">Pulumi</a>: Infrastructure as code in Python, for many clouds.<br>
+                &bull; <a href="https://docs.aws.amazon.com/cdk/latest/guide/work-with-cdk-python.html" target="_blank">AWS CDK</a>: Define AWS infrastructure in Python.<br>
+                &bull; <a href="https://www.ansible.com/" target="_blank">Ansible</a>: Provisioning, configuration and deployment automation.<br>
+                &bull; <a href="https://saltproject.io/" target="_blank">Salt</a>: Configuration management and remote execution.<br>
+                &bull; <a href="https://stackstorm.com/" target="_blank">StackStorm</a>: Event-driven automation.<br>
+                &bull; <a href="https://github.com/beelit94/python-terraform" target="_blank">python-terraform</a>: Python wrapper for the Terraform command line.<br>
+                &bull; <a href="https://developer.hashicorp.com/terraform/cdktf" target="_blank">CDK for Terraform</a> <span class="tg tg-old">archived</span>: Deprecated by HashiCorp in December 2025.<br>
+                <hr>
+                <b>Containers and serverless</b><br>
+                &bull; <a href="https://docker-py.readthedocs.io/" target="_blank">Docker SDK for Python</a>: Manage containers and images.<br>
+                &bull; <a href="https://github.com/kubernetes-client/python" target="_blank">Kubernetes Python client</a>: Official client for the Kubernetes API.<br>
+                &bull; <a href="https://aws.github.io/chalice/" target="_blank">Chalice</a>: AWS serverless microframework for Lambda.<br>
+                &bull; <a href="https://github.com/zappa/Zappa" target="_blank">Zappa</a>: Deploy Python web apps to AWS Lambda.<br>
+                &bull; <a href="https://www.serverless.com/" target="_blank">Serverless Framework</a>: Build serverless applications.<br>
+                <hr>
+                <b>Storage and databases</b><br>
+                &bull; <a href="https://www.sqlalchemy.org/" target="_blank"><b>SQLAlchemy</b></a>: SQL toolkit and object-relational mapper.<br>
+                &bull; <a href="https://pymongo.readthedocs.io/" target="_blank">PyMongo</a>: MongoDB driver.<br>
+                &bull; <a href="https://github.com/minio/minio-py" target="_blank">MinIO Python SDK</a>: S3-compatible object storage client.<br>
+                &bull; <a href="https://firebase.google.com/docs/admin/setup/" target="_blank">Firebase Admin SDK</a>: Work with Firebase services.<br>
+                <hr>
+                <b>Observability and testing</b><br>
+                &bull; <a href="https://opentelemetry.io/" target="_blank">OpenTelemetry</a>: Tracing, metrics and logs for distributed applications.<br>
+                &bull; <a href="https://github.com/prometheus/client_python" target="_blank">Prometheus Python client</a>: Custom application metrics.<br>
+                &bull; <a href="https://www.datadoghq.com/dg/apm/python-performance-monitoring/" target="_blank">Datadog</a> <span class="tg tg-plat">platform</span>: Metrics, logs and traces.<br>
+                &bull; <a href="https://elasticsearch-py.readthedocs.io/en/latest/" target="_blank">Elasticsearch Python client</a>: Index and query Elasticsearch.<br>
+                &bull; <a href="https://github.com/getmoto/moto" target="_blank">Moto</a>: Mock AWS services in unit tests.<br>
+                <hr>
+                <b>CI/CD</b><br>
+                &bull; <a href="https://docs.github.com/en/actions/automating-builds-and-tests/about-continuous-integration" target="_blank">GitHub Actions</a> <span class="tg tg-plat">platform</span>: CI/CD pipelines in GitHub.<br>
+                &bull; <a href="https://gitlab.com/" target="_blank">GitLab CI/CD</a> <span class="tg tg-plat">platform</span>: CI/CD pipelines in GitLab.<br>
+                &bull; <a href="https://circleci.com/" target="_blank">CircleCI</a> <span class="tg tg-plat">platform</span>: Hosted continuous integration and deployment.<br>
+                &bull; <a href="https://pybuilder.io/" target="_blank">PyBuilder</a>: Build automation for Python projects.<br>
         </div>
              
 	</div>
