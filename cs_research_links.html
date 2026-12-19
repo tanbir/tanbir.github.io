@@ -56,6 +56,22 @@
 	<style>
 		a {text-decoration:none;}
 		hr {margin-top: 5px; margin-bottom: 5px;}
+		/* Links page: landscape map and tags (same style as AI Links) */
+		.ai-reviewed {background:#eef3f8; border-left:4px solid #0b59b3; padding:8px 12px; border-radius:4px;}
+		.ai-map {display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:10px; margin:15px 0 8px;}
+		.ai-box {display:block; border:1px solid #dbe3ec; border-top:4px solid #0b59b3; border-radius:6px; padding:10px 12px; background:#fff; color:#3b4a5a; transition:box-shadow .15s;}
+		.ai-box:hover {box-shadow:0 2px 8px rgba(11,89,179,.18); text-decoration:none;}
+		.ai-box-wide {grid-column:1 / -1;}
+		.ai-box-title {display:block; font-weight:700; color:#0b59b3; margin-bottom:3px;}
+		.ai-box-items {display:block; font-size:.85em; line-height:1.35;}
+		.ai-legend {font-size:.9em; color:#5b6573; margin-bottom:20px;}
+		.tg {display:inline-block; font-size:12px; line-height:18px; padding:0 6px; border-radius:3px; border:1px solid; vertical-align:middle;}
+		.tg-open {color:#1e7a46; border-color:#9fd3b4; background:#eef8f2;}
+		.tg-res {color:#5b6573; border-color:#c5cdd6; background:#f6f8fa;}
+		.tg-old {color:#9a4a12; border-color:#e8c3a6; background:#fdf4ee;}
+		h5[id] {scroll-margin-top:15px; margin-top:22px;}
+		.ai-box-two {grid-column:span 2;}
+		@media (max-width:576px) {.ai-box-two {grid-column:auto;}}
 	</style>	
   </head>
     
@@ -117,28 +133,36 @@
 			<p>The emergence of automated and semi-automated proof systems has transformed the way we approach mathematical problems. By integrating formal logic, combinatorics, and computational methods, we can tackle conjectures and problems that were previously out of reach. My research emphasizes <b>Formal Verification</b> that ensures the correctness of mathematical proofs and computational algorithms; and
 <b>Experimental Mathematics</b> that uses computation to uncover patterns, explore conjectures, and propose new theorems. This page serves as a curated resource for tools, techniques, and systems that contribute to this exciting area of study.</p>
 
-		<h5>SAT / SMT</h5>
+		<p class="ai-reviewed"><b>Last reviewed:</b> December 2026. Every link was checked and moved pages were updated.</p>
+		<div class="ai-map" aria-label="Map of this page">
+			<a class="ai-box" href="#researchers"><span class="ai-box-title">SAT / SMT researchers</span><span class="ai-box-items">Biere &middot; Heule &middot; Marques-Silva &middot; de Moura &middot; Bright</span></a>
+			<a class="ai-box" href="#solvers"><span class="ai-box-title">SAT / SMT solvers</span><span class="ai-box-items">CaDiCaL &middot; Kissat &middot; Z3 &middot; cvc5 &middot; Bitwuzla</span></a>
+			<a class="ai-box" href="#itp"><span class="ai-box-title">Interactive theorem provers</span><span class="ai-box-items">Lean &middot; Rocq &middot; Isabelle &middot; HOL &middot; ACL2</span></a>
+			<a class="ai-box" href="#ai-proofs"><span class="ai-box-title">AI and theorem proving</span><span class="ai-box-items">AlphaProof &middot; AlphaGeometry &middot; HOList &middot; DeepMath</span></a>
+			<a class="ai-box ai-box-two" href="#cap"><span class="ai-box-title">Computer-assisted proofs</span><span class="ai-box-items">Four Color &middot; Kepler &middot; Robbins &middot; Lam's problem &middot; Pythagorean triples &middot; Schur number 5 &middot; Keller &middot; empty hexagon &middot; Busy Beaver(5) &middot; Ramsey and van der Waerden numbers</span></a>
+		</div>
 
-			<hr>	
-			<b>SAT / SMT Researchers</b><br>
+		<h5 id="researchers">SAT / SMT</h5>
+			<hr>
+			<b>SAT / SMT Researchers</b> (alphabetical by surname)<br>
 			Carlos Ansótegui
 			&bull; <a href="https://theory.stanford.edu/~barrett/" target="_blank">Clark Barrett</a>
-			&bull; <a href="https://www.lirmm.fr/~bessiere/" target="_blank">Christian Bessière</a>
 			&bull; <a href="https://jeremiasberg.com/" target="_blank">Jeremias Berg</a>
+			&bull; <a href="https://www.lirmm.fr/~bessiere/" target="_blank">Christian Bessière</a>
 			&bull; Olaf Beyersdorff
 			&bull; <a href="https://fmv.jku.at/biere/" target="_blank">Armin Biere</a>
-			&bull; <a href="https://www.di.univr.it/?ent=persona&id=184&lang=en" target="_blank">Maria Paola Bonacina</a>
 			&bull; <a href="https://www.microsoft.com/en-us/research/people/nbjorner/" target="_blank">Nikolaj Bjørner</a>
+			&bull; <a href="https://www.di.univr.it/?ent=persona&id=184&lang=en" target="_blank">Maria Paola Bonacina</a>
 			&bull; <a href="https://cs.curtisbright.com/" target="_blank">Curtis Bright</a>
 			&bull; <a href="https://lcs.ios.ac.cn/~caisw/" target="_blank">Shaowei Cai</a>
 			&bull; <a href="https://www.cse.iitb.ac.in/~supratik/" target="_blank">Supratik Chakraborty</a>
 			&bull; <a href="https://kam.mff.cuni.cz/~chvatal/" target="_blank">Vašek Chvátal</a>
-			&bull; <a href="https://kfazekas.github.io/" target="__blank">Katalin Fazekas</a>
-			&bull; <a href="https://members.loria.fr/PFontaine/" target="_blank">Pascal Fontaine</a>
+			&bull; <a href="https://kfazekas.github.io/" target="_blank">Katalin Fazekas</a>
+			&bull; <a href="https://people.montefiore.uliege.be/pfontain/" target="_blank">Pascal Fontaine</a>
 			&bull; <a href="https://researchdirectory.uc.edu/p/franco" target="_blank">John Franco</a>
 			&bull; <a href="https://www.cc.gatech.edu/people/vijay-ganesh" target="_blank">Vijay Ganesh</a>
-			&bull; <a href="https://www.cs.ubc.ca/~hoos/" target="_blank">Holger Hoos</a>
 			&bull; <a href="https://www.cs.cmu.edu/~mheule/" target="_blank">Marijn Heule</a>
+			&bull; <a href="https://www.cs.ubc.ca/~hoos/" target="_blank">Holger Hoos</a>
 			&bull; <a href="https://www.cs.utexas.edu/~hunt/" target="_blank">Warren A. Hunt Jr.</a>
 			&bull; <a href="https://research.monash.edu/en/persons/alexey-ignatiev" target="_blank">Alexey Ignatiev</a>
 			&bull; <a href="https://people.ciirc.cvut.cz/~janotmik/" target="_blank">Mikoláš Janota</a>
@@ -151,7 +175,7 @@
 			&bull; <a href="https://www.cs.ox.ac.uk/people/daniel.kroening/" target="_blank">Daniel Kroening</a>
 			&bull; <a href="https://www.swansea.ac.uk/staff/o.kullmann/" target="_blank">Oliver Kullmann</a>
 			&bull; <a href="https://www.cril.fr/~leberre/" target="_blank">Daniel Le Berre</a>
-			&bull; <a href="http://www.iiia.csic.es/~levy/" target="_blank">Jordi Levy</a>
+			&bull; <a href="https://www.iiia.csic.es/~levy/" target="_blank">Jordi Levy</a>
 			&bull; <a href="https://sat.inesc-id.pt/~ines/" target="_blank">Inês Lynce</a>
 			&bull; <a href="https://www.imsc.res.in/~meena/" target="_blank">Meena Mahajan</a>
 			&bull; <a href="https://jpmarquessilva.github.io/" target="_blank">Joao Marques-Silva</a>
@@ -165,118 +189,122 @@
 			&bull; <a href="https://cs.stanford.edu/people/niemetz/" target="_blank">Aina Niemetz</a>
 			&bull; <a href="https://jakobnordstrom.se/" target="_blank">Jakob Nordström</a>
 			&bull; <a href="https://aimet-lab.github.io/luca/" target="_blank">Luca Pulina</a>
-			&bull; <a href="https://web.eecs.umich.edu/~karem" taregt="_blank">Karem Sakallah</a>
-			&bull; <a href="https://www.labri.fr/perso/lsimon/" target="_blank">Laurent Simon</a>
+			&bull; <a href="https://web.eecs.umich.edu/~karem/" target="_blank">Karem Sakallah</a>
 			&bull; <a href="https://disi.unitn.it/rseba/" target="_blank">Roberto Sebastiani</a>
 			&bull; <a href="https://fmv.jku.at/seidl/" target="_blank">Martina Seidl</a>
+			&bull; <a href="https://www.labri.fr/perso/lsimon/" target="_blank">Laurent Simon</a>
 			&bull; <a href="https://www.carstensinz.de/" target="_blank">Carsten Sinz</a>
-			&bull; <a href="https://web.iem.technion.ac.il/site/academicstaff/ofer-strichman/" target="_blank">Ofer Strichman</a>
-			&bull; <a href="https://db.ipmu.jp/member/personal/2302en.html" target="_blank">Naoyuki Tamura</a>
-			&bull; <a href="https://logic.sysu.edu.cn/en/faculty/zhaoxishun" target="_blank">Xishun Zhao</a>
+			&bull; <a href="https://oferstrichman.net.technion.ac.il/" target="_blank">Ofer Strichman</a>
+			&bull; <a href="https://orcid.org/0000-0002-5466-1010" target="_blank">Naoyuki Tamura</a>
+			&bull; Xishun Zhao
 			<hr>
-		
-			<b>SAT / SMT solvers</b><br>
-			&bull; <a href="https://github.com/arminbiere/cadical" target="_blank">CaDiCaL</a>: A simplified and modern SAT solver designed for research and industrial applications.<br>
-			&bull; <a href="https://potassco.org/clasp/" target="_blank">Clasp</a>: A conflict-driven answer set solver for solving SAT problems and related logic programs.<br>
-			&bull; <a href="https://cvc5.github.io/" target="_blank">CVC5</a>: An advanced SMT solver with SAT-solving capabilities and support for theories like arithmetic and bit-vectors.<br>
-			&bull; <a href="https://github.com/msoos/cryptominisat" target="_blank">CryptoMiniSat</a>: A SAT solver optimized for cryptographic applications with advanced debugging tools.<br>
-			&bull; <a href="https://github.com/arminbiere/kissat" target="_blank">Kissat</a>: A high-performance SAT solver with scalability for industrial problems.<br>
-			&bull; <a href="https://maplesat.github.io/" target="_blank">MapleSAT</a>: A SAT solver that uses machine learning techniques to improve decision heuristics.<br>
-			&bull; <a href="http://minisat.se" target="_blank">MiniSat</a>: A lightweight and efficient SAT solver often used as a foundation for other solvers.<br>
-			&bull; <a href="http://fmv.jku.at/picosat/" target="_blank">PicoSAT</a>: A small and efficient SAT solver often used in teaching and experimentation.<br>
-			&bull; <a href="http://fmv.jku.at/precosat/" target="_blank">PrecoSAT</a>: A SAT solver designed to test experimental SAT-solving techniques.<br>
-			&bull; <a href="https://iccl.inf.tu-dresden.de/web/Riss/en" target="_blank">RISS</a>: A robust SAT solver with advanced preprocessing and inprocessing capabilities.<br>
-			&bull; <a href="http://sat4j.org/" target="_blank">SAT4J</a>: A Java-based SAT solver designed for embedding in Java applications.<br>
-			&bull; <a href="https://github.com/arminbiere/satch" target="_blank">SATCH</a>: A minimalistic SAT solver for educational and research purposes.<br>			
-			&bull; <a href="https://fmv.jku.at/splatz/" target="_blank">Splatz</a>: A SAT solver optimized for high scalability in industrial use cases.<br>
-			&bull; <a href="https://arminbiere.github.io/yalsat/" target="_blank">YalSAT</a>: A lightweight SAT solver using stochastic local search techniques.<br>
-			&bull; <a href="https://z3prover.github.io/" target="_blank">Z3</a>: A high-performance SMT and SAT solver developed by Microsoft Research for formal verification and symbolic reasoning.<br>
-			<br>
-
-			<h5>Interactive Theorem Provers</h5>		
-			<hr>		
+			<b id="solvers">SAT / SMT solvers</b><br>
+			&bull; <a href="https://bitwuzla.github.io/" target="_blank">Bitwuzla</a>: SMT solver for bit-vectors, floating-point arithmetic, arrays and uninterpreted functions.<br>
+			&bull; <a href="https://github.com/arminbiere/cadical" target="_blank">CaDiCaL</a>: Modern, well-documented CDCL SAT solver for research and industrial use.<br>
+			&bull; <a href="https://potassco.org/clasp/" target="_blank">Clasp</a>: Conflict-driven answer set solver, also usable as a SAT solver.<br>
+			&bull; <a href="https://cvc5.github.io/" target="_blank">cvc5</a>: SMT solver supporting many theories, including arithmetic, bit-vectors and strings.<br>
+			&bull; <a href="https://github.com/msoos/cryptominisat" target="_blank">CryptoMiniSat</a>: SAT solver with native XOR-clause reasoning, useful for cryptographic problems.<br>
+			&bull; <a href="https://github.com/arminbiere/kissat" target="_blank">Kissat</a>: High-performance SAT solver and frequent SAT Competition winner.<br>
+			&bull; <a href="https://maplesat.github.io/" target="_blank">MapleSAT</a>: SAT solver using machine-learning-based branching heuristics.<br>
+			&bull; <a href="http://minisat.se/" target="_blank">MiniSat</a>: Lightweight, efficient SAT solver; the base of many other solvers.<br>
+			&bull; <a href="https://fmv.jku.at/picosat/" target="_blank">PicoSAT</a>: Small, efficient SAT solver often used in teaching and embedded in tools.<br>
+			&bull; <a href="https://fmv.jku.at/precosat/" target="_blank">PrecoSAT</a> <span class="tg tg-res">inactive</span>: Armin Biere's earlier SAT solver, superseded by CaDiCaL and Kissat.<br>
+			&bull; <a href="https://iccl.inf.tu-dresden.de/web/Riss/en" target="_blank">Riss</a>: SAT solver with advanced preprocessing and inprocessing.<br>
+			&bull; <a href="http://sat4j.org/" target="_blank">SAT4J</a>: Java SAT solver designed for embedding in Java applications.<br>
+			&bull; <a href="https://github.com/arminbiere/satch" target="_blank">SATCH</a>: Minimalist SAT solver for education and research.<br>
+			&bull; <a href="https://fmv.jku.at/splatz/" target="_blank">Splatz</a>: Experimental SAT solver by Armin Biere.<br>
+			&bull; <a href="https://github.com/arminbiere/yalsat" target="_blank">YalSAT</a>: Lightweight stochastic local search SAT solver.<br>
+			&bull; <a href="https://yices.csl.sri.com/" target="_blank">Yices 2</a>: Efficient SMT solver from SRI International.<br>
+			&bull; <a href="https://github.com/Z3Prover/z3" target="_blank">Z3</a>: SMT and SAT solver from Microsoft Research for verification and symbolic reasoning.<br>
+			<hr>
+			<h5 id="itp">Interactive Theorem Provers</h5>
+			<hr>
 			<b>ITP Researchers</b><br>
-			<a href=https://www.andrew.cmu.edu/user/avigad/ target=blank>Jeremmy Avigad</a> &bull;			
-			<a href=https://www.imperial.ac.uk/people/k.buzzard target=blank>Kevin Buzzard</a> &bull;
-			<a href=https://en.wikipedia.org/wiki/Fran%C3%A7ois_Chollet target=blank>François Chollet</a> &bull;
-			<a href=https://en.wikipedia.org/wiki/Georges_Gonthier target=blank>Georges Gonthier</a> &bull;
-			<a href=https://en.wikipedia.org/wiki/Timothy_Gowers target=blank>Timothy Gowers</a> &bull;
-			<a href=https://en.wikipedia.org/wiki/Thomas_Callister_Hales target=blank>Thomas C. Hales</a> &bull;
-			<a href=https://www.cl.cam.ac.uk/~lp15/ target=blank>Larry Paulson</a> &bull;
-			<a href=https://research.google/people/ChristianSzegedy/ target=blank>Christian Szegedy</a> &bull;
-			<a href=https://people.ciirc.cvut.cz/~urbanjo3/ target=blank>Josef Urban</a>
-			<br>	
-		<hr>
-		<b>Proof Assistants</b><br>
-			&bull; <a href="https://coq.inria.fr/" target="_blank">Coq</a>: A proof assistant for developing machine-checked proofs, focusing on typed functional programming and formal verification.<br>
-			&bull; <a href="https://hol-theorem-prover.org/" target="_blank">HOL4</a>: A theorem prover for higher-order logic, particularly useful in hardware and software verification.<br>
-			&bull; <a href="https://www.cl.cam.ac.uk/~jrh13/hol-light/" target="_blank">HOL Light</a>: A lightweight proof assistant for higher-order logic, known for its simplicity and focus on mathematical proofs.<br>
-			&bull; <a href="https://isabelle.in.tum.de/" target="_blank">Isabelle</a>: A generic interactive theorem prover supporting multiple logical formalisms, including higher-order logic.<br>
-			&bull; <a href="https://leanprover.github.io/" target="_blank">Lean</a>: An interactive proof assistant and programming language widely used for formal mathematics and theorem proving.<br>
-			&bull; <a href="https://ncatlab.org/nlab/show/NuPRL" target="_blank">NuPRL</a>: A proof development system supporting constructive type theory for formal mathematics and verification.<br>
-			&bull; <a href="https://proofgeneral.github.io/" target="_blank">Proof General</a>: A generic Emacs-based environment for interacting with proof assistants like Coq, Isabelle, and Lean.<br>
-			&bull; <a href="https://www.cs.ru.nl/~freek/100/" target="_blank">Mizar</a>: A proof assistant designed for formalizing mathematical knowledge and creating a library of formalized mathematics.<br>
-			&bull; <a href="https://www.cs.cmu.edu/~aldrich/SASyLF/" target="_blank">SASyLF</a>: A lightweight proof assistant designed for educational purposes and focusing on language theory and formal reasoning.<br>
-			&bull; <a href="https://www.why3.org/" target="_blank">Why3</a>: A platform for deductive program verification that integrates multiple proof assistants and SMT solvers.<br>
-			<br>
-
-		<hr>
-		<h5>Some articles on AI-assisted proofs</h5>
-			&bull; S. Chakraborty et al. (2025) <a href=https://arxiv.org/pdf/2405.01787 target=blank>Towards Neural Synthesis for SMT-assisted Proof-Oriented Programming</a>, 
-			ICSE, pp. 13-25. <br>
-			&bull; T. H. Trinh et al. (2024) <a href=https://www.nature.com/articles/s41586-023-06747-5 target=blank>Solving olympiad geometry without human demonstrations</a>, Nature, 625, pp. 476–482. <br> 
-			&bull; J. Yao et al. (2023) <a href="https://arxiv.org/pdf/2311.03739" target="blank">Leveraging Large Language Models for Automated Proof Synthesis in Rust</a>. <br>
-			&bull; A. Paliwal et al. (2020) <a href=https://www.researchgate.net/publication/343725242_Graph_Representations_for_Higher-Order_Logic_and_Theorem_Proving target=blank>Graph Representations for Higher-Order Logic and Theorem Proving</a>, AAAI-2020.<br>
-			&bull; K. Bansal et al. (2019) <a href=https://arxiv.org/pdf/1904.03241.pdf target=blank>HOList: An Environment for Machine Learning of Higher-Order Theorem Proving</a>, ICML-36.<br>
-			&bull; S. Loos, G. Irving, C. Szegedy, C. Kaliszyk. (2017) <a href=https://arxiv.org/pdf/1701.06972.pdf target=blank>Deep Network Guided Proof Search</a>. LPAR-21. pp. 85-105.<br>
-			&bull; C. Kaliszyk, F. Chollet, C. Szegedy. (2017) <a href=https://openreview.net/pdf?id=ryuxYmvel target=blank>HolStep: a Machine Learning Dataset for Higher-Order Logic Theorem Proving</a>, ICLR-5. <br>
-			&bull; A. Alemi, F. Chollet, G. Irving, C. Szegedy, J. Urban (2016) <a href=https://storage.googleapis.com/pub-tools-public-publication-data/pdf/45402.pdf target=blank>DeepMath - Deep Sequence Models for Premise Selection</a>, NIPS-30. <br>
-		<hr>	
-		<br>	
-		<h5>Some computer-assisted proofs</h5>
-			<b>Schur Number 5</b><br>
-				&bull; <a href=https://en.wikipedia.org/wiki/Schur_number target=blank>The problem and its history</a> (Wikipedia)<br>
-				&bull; Marijn Heule (2018). <a href=https://arxiv.org/abs/1711.08076 target=blank>Schur Number Five</a>. The Thirty-Second AAAI Conference
-				on Artificial Intelligence (AAAI-18).<br>
-				<hr>
-			
-			<b>Pythagorean Triples Problem</b><br>
-				&bull; <a href=https://en.wikipedia.org/wiki/Boolean_Pythagorean_triples_problem target=blank>The problem and its history</a> (Wikipedia)<br>
-				&bull; Marijn Heule, Oliver Kullmann, and Victor Marek (2016). <a href=https://www.cs.utexas.edu/~marijn/publications/ptn.pdf target=blank>Solving and Verifying the Boolean Pythagorean Triples Problem</a>. In Theory and Applications of Satisfiability Testing – SAT 2016, pp. 228-245.<br>
-				<hr>	
+			<a href="https://www.andrew.cmu.edu/user/avigad/" target="_blank">Jeremy Avigad</a> &bull;
+			<a href="https://www.imperial.ac.uk/people/k.buzzard" target="_blank">Kevin Buzzard</a> &bull;
+			<a href="https://en.wikipedia.org/wiki/Fran%C3%A7ois_Chollet" target="_blank">François Chollet</a> &bull;
+			<a href="https://en.wikipedia.org/wiki/Georges_Gonthier" target="_blank">Georges Gonthier</a> &bull;
+			<a href="https://en.wikipedia.org/wiki/Timothy_Gowers" target="_blank">Timothy Gowers</a> &bull;
+			<a href="https://en.wikipedia.org/wiki/Thomas_Callister_Hales" target="_blank">Thomas C. Hales</a> &bull;
+			<a href="https://www.cl.cam.ac.uk/~lp15/" target="_blank">Larry Paulson</a> &bull;
+			Christian Szegedy &bull;
+			<a href="https://people.ciirc.cvut.cz/~urbanjo3/" target="_blank">Josef Urban</a>
+			<hr>
+			<b>Proof Assistants</b><br>
+			&bull; <a href="https://www.cs.utexas.edu/~moore/acl2/" target="_blank">ACL2</a>: Logic and theorem prover for an applicative subset of Common Lisp, used for hardware and software verification.<br>
+			&bull; <a href="https://hol-theorem-prover.org/" target="_blank">HOL4</a>: Higher-order logic prover, used for hardware and software verification.<br>
+			&bull; <a href="https://www.cl.cam.ac.uk/~jrh13/hol-light/" target="_blank">HOL Light</a>: Lightweight higher-order logic prover, focused on mathematics.<br>
+			&bull; <a href="https://isabelle.in.tum.de/" target="_blank">Isabelle</a>: Generic proof assistant supporting several logics, including higher-order logic.<br>
+			&bull; <a href="https://lean-lang.org/" target="_blank">Lean</a>: Proof assistant and programming language widely used for formal mathematics; its community library is <a href="https://leanprover-community.github.io/" target="_blank">Mathlib</a>.<br>
+			&bull; <a href="https://mizar.uwb.edu.pl/" target="_blank">Mizar</a>: System for formalizing mathematics, with a large library of formalized mathematics.<br>
+			&bull; <a href="https://ncatlab.org/nlab/show/NuPRL" target="_blank">NuPRL</a>: Proof development system based on constructive type theory.<br>
+			&bull; <a href="https://proofgeneral.github.io/" target="_blank">Proof General</a>: Emacs interface for proof assistants such as Rocq and Isabelle.<br>
+			&bull; <a href="https://rocq-prover.org/" target="_blank">Rocq</a> (formerly Coq): Proof assistant based on dependent type theory, for machine-checked proofs and verified software.<br>
+			&bull; <a href="https://www.cs.cmu.edu/~aldrich/SASyLF/" target="_blank">SASyLF</a>: Educational proof assistant for programming language theory.<br>
+			&bull; <a href="https://www.why3.org/" target="_blank">Why3</a>: Platform for deductive program verification using SMT solvers and proof assistants.<br>
+			<hr>
+		<h5 id="ai-proofs">AI and theorem proving</h5>
+			<hr>
+			&bull; T. Hubert et al. (2025) <a href="https://doi.org/10.1038/s41586-025-09833-y" target="_blank">Olympiad-level formal mathematical reasoning with reinforcement learning</a> (AlphaProof), Nature, 651, pp. 607–613.<br>
+			&bull; S. Chakraborty et al. (2025) <a href="https://arxiv.org/pdf/2405.01787" target="_blank">Towards Neural Synthesis for SMT-assisted Proof-Oriented Programming</a>, ICSE, pp. 13-25.<br>
+			&bull; T. H. Trinh et al. (2024) <a href="https://www.nature.com/articles/s41586-023-06747-5" target="_blank">Solving olympiad geometry without human demonstrations</a> (AlphaGeometry), Nature, 625, pp. 476–482.<br>
+			&bull; J. Yao et al. (2023) <a href="https://arxiv.org/pdf/2311.03739" target="_blank">Leveraging Large Language Models for Automated Proof Synthesis in Rust</a>.<br>
+			&bull; A. Paliwal et al. (2020) <a href="https://doi.org/10.1609/aaai.v34i03.5689" target="_blank">Graph Representations for Higher-Order Logic and Theorem Proving</a>, AAAI-2020, pp. 2967–2974.<br>
+			&bull; K. Bansal et al. (2019) <a href="https://arxiv.org/pdf/1904.03241.pdf" target="_blank">HOList: An Environment for Machine Learning of Higher-Order Theorem Proving</a>, ICML-36.<br>
+			&bull; S. Loos, G. Irving, C. Szegedy, C. Kaliszyk (2017) <a href="https://arxiv.org/pdf/1701.06972.pdf" target="_blank">Deep Network Guided Proof Search</a>, LPAR-21, pp. 85-105.<br>
+			&bull; C. Kaliszyk, F. Chollet, C. Szegedy (2017) <a href="https://openreview.net/pdf?id=ryuxYmvel" target="_blank">HolStep: a Machine Learning Dataset for Higher-Order Logic Theorem Proving</a>, ICLR-5.<br>
+			&bull; A. Alemi, F. Chollet, G. Irving, C. Szegedy, J. Urban (2016) <a href="https://arxiv.org/abs/1606.04442" target="_blank">DeepMath - Deep Sequence Models for Premise Selection</a>, NIPS-30.<br>
+			<hr>
+		<h5 id="cap">Some computer-assisted proofs</h5>
+			<hr>
 			<b>Four Color Theorem</b><br>
-				 &bull; <a href=https://en.wikipedia.org/wiki/Four_color_theorem target=blank>The problem and its history</a> (Wikipedia)<br>
-				 &bull; Appel, Kenneth; Haken, Wolfgang (1977), Every Planar Map is Four Colorable. I. Discharging, Illinois J. of Math., 21 (3): 429–490. <br>
-				 &bull; Appel, Kenneth; Haken, Wolfgang; Koch, John (1977), Every Planar Map is Four Colorable. II. Reducibility, Illinois J. of Math., 21 (3): 491–567.<br>	
-				 &bull; Robertson, Neil; Sanders, Daniel P.; Seymour, Paul; Thomas, Robin (1996), 
-					<a href=https://www.ams.org/journals/era/1996-02-01/S1079-6762-96-00003-0/S1079-6762-96-00003-0.pdf target=blank>A New Proof of the Four-Colour Theorem</a>, 
-					Electronic Research Announcements of The AMS. This proof
-					is also computer-assisted and similar to but simpler than Appel and Haken's proof.<br>
-				 &bull; Gonthier, Georges (2008), <a href=https://www.ams.org/notices/200811/tx081101382p.pdf target=blank>Formal Proof—The Four-Color Theorem</a>, 
-					Notices of the AMS, 55 (11): 1382–1393. This proof used Coq as proof-assistant.
-			<hr>
+				&bull; <a href="https://en.wikipedia.org/wiki/Four_color_theorem" target="_blank">The problem and its history</a> (Wikipedia)<br>
+				&bull; Appel, Kenneth; Haken, Wolfgang (1977), Every Planar Map is Four Colorable. I. Discharging, Illinois J. of Math., 21 (3): 429–490.<br>
+				&bull; Appel, Kenneth; Haken, Wolfgang; Koch, John (1977), Every Planar Map is Four Colorable. II. Reducibility, Illinois J. of Math., 21 (3): 491–567.<br>
+				&bull; Robertson, Neil; Sanders, Daniel P.; Seymour, Paul; Thomas, Robin (1996), <a href="https://www.ams.org/journals/era/1996-02-01/S1079-6762-96-00003-0/S1079-6762-96-00003-0.pdf" target="_blank">A New Proof of the Four-Colour Theorem</a>, Electronic Research Announcements of the AMS. Also computer-assisted, and simpler than Appel and Haken's proof.<br>
+				&bull; Gonthier, Georges (2008), <a href="https://www.ams.org/notices/200811/tx081101382p.pdf" target="_blank">Formal Proof—The Four-Color Theorem</a>, Notices of the AMS, 55 (11): 1382–1393. A formal proof in Coq (now Rocq).<br>
+				<hr>
 			<b>The Kepler Conjecture</b><br>
-				&bull; <a href=https://en.wikipedia.org/wiki/Kepler_conjecture target=blank>The problem and its history</a> (Wikipedia)<br>
-				&bull; Hales, Thomas C. (2005), <a href=https://annals.math.princeton.edu/wp-content/uploads/annals-v162-n3-p01.pdf target=blank>A proof of the Kepler conjecture</a>, Annals of Mathematics, Second Series, 162 (3): 1065–1185. <br>
-				&bull; Hales, Thomas C. and 21 other co-authors (2017), <a href=https://arxiv.org/pdf/1501.02155.pdf target=blank>A formal proof of the Kepler Conjecture</a>, Arxiv. This proof used Isabelle and HOL Light as proof-assistants.
-			<hr>
-			<b>Non-existence of a Finite Projective Plane of order 10</b><br>
-				&bull; <a href=https://en.wikipedia.org/wiki/Projective_plane target=blank>The problem and its history</a> (Wikipedia)<br>
-				&bull; Lam, Clement W. H. (1991). <a href=https://www.maa.org/sites/default/files/pdf/upload_library/22/Ford/Lam305-318.pdf target=blank>The Search for a Finite Projective Plane of order 10</a>. The American Mathematical Monthly. 98 (4): 305–318.<br>
-				&bull; Bright, C. et al. (2021). <a href="https://ojs.aaai.org/index.php/AAAI/article/view/16483" target=blank>A SAT-based Resolution of Lam's Problem</a>, AAAI-2021.
-			<hr>
+				&bull; <a href="https://en.wikipedia.org/wiki/Kepler_conjecture" target="_blank">The problem and its history</a> (Wikipedia)<br>
+				&bull; Hales, Thomas C. (2005), <a href="https://annals.math.princeton.edu/wp-content/uploads/annals-v162-n3-p01.pdf" target="_blank">A proof of the Kepler conjecture</a>, Annals of Mathematics, 162 (3): 1065–1185.<br>
+				&bull; Hales, Thomas C. and 21 co-authors (2017), <a href="https://arxiv.org/pdf/1501.02155.pdf" target="_blank">A formal proof of the Kepler Conjecture</a>, Forum of Mathematics, Pi. A formal proof using Isabelle and HOL Light.<br>
+				<hr>
 			<b>Robbins Conjecture</b><br>
-				&bull; <a href=https://en.wikipedia.org/wiki/Robbins_algebra#History target=blank>The problem and its history</a> (Wikipedia)<br>
-				&bull;  S. Winker. <a href=https://reader.elsevier.com/reader/sd/pii/002186939290162F?token=AFED54CF20B2B110F8F3D54558BCF2E64827EACEFC6EEFBDDF71CC716CB7367AF2126E70174BEB92A8864570794ADF97&originRegion=us-east-1&originCreation=20220917052645 target=blank>Absorption and idempotency criteria for a problem in near-Boolean algebras</a>. Journal of Algebra, 153:414–423, 1992.<br>
-				&bull; Mann, Allen (2003). <a href=http://math.colgate.edu/~amann/MA/robbins_complete.pdf target=blank>A Complete Proof of the Robinns Conjecture</a>. M. A. Thesis Excerpt<br>
-			<hr>
-			<b>Ramsey's Theorem and Exact values of Ramsey numbers</b><br>
-				&bull; <a href=https://en.wikipedia.org/wiki/Ramsey%27s_theorem target=blank>The problem and its history</a> (Wikipedia)<br>
-				&bull; Radziszowski, Stanisław P. (1994 - 2017) <a href=https://www.combinatorics.org/files/Surveys/ds1/ds1v15-2017.pdf target=blank>Small Ramsey Numbers</a>. Electronic Journal of Combinatorics, Dynamic Syrveys.<br>
-			<hr>
-			<b>Van der Waerden's Theorem and Exact values of van der Waerden numbers</b><br>
-				&bull; <a href=https://en.wikipedia.org/wiki/Van_der_Waerden%27s_theorem target=blank>The theorem and its history</a> (Wikipedia)<br>
-				&bull; See the Wikipedia entry <a href=https://en.wikipedia.org/wiki/Van_der_Waerden_number target=blank>Van der Waerden Number</a> for values and bounds.<br>
+				&bull; <a href="https://en.wikipedia.org/wiki/Robbins_algebra#History" target="_blank">The problem and its history</a> (Wikipedia)<br>
+				&bull; S. Winker (1992), <a href="https://doi.org/10.1016/0021-8693(92)90162-F" target="_blank">Absorption and idempotency criteria for a problem in near-Boolean algebras</a>, Journal of Algebra, 153 (2): 414–423.<br>
+				&bull; W. McCune (1997), <a href="https://doi.org/10.1023/A:1005843212881" target="_blank">Solution of the Robbins Problem</a>, Journal of Automated Reasoning, 19 (3): 263–276. Found by the automated theorem prover EQP.<br>
+				<hr>
+			<b>Non-existence of a Finite Projective Plane of order 10</b><br>
+				&bull; <a href="https://en.wikipedia.org/wiki/Projective_plane" target="_blank">The problem and its history</a> (Wikipedia)<br>
+				&bull; Lam, Clement W. H. (1991), <a href="https://doi.org/10.1080/00029890.1991.12000759" target="_blank">The Search for a Finite Projective Plane of Order 10</a>, The American Mathematical Monthly, 98 (4): 305–318.<br>
+				&bull; Bright, C. et al. (2021), <a href="https://ojs.aaai.org/index.php/AAAI/article/view/16483" target="_blank">A SAT-based Resolution of Lam's Problem</a>, AAAI-2021.<br>
+				<hr>
+			<b>Boolean Pythagorean Triples Problem</b><br>
+				&bull; <a href="https://en.wikipedia.org/wiki/Boolean_Pythagorean_triples_problem" target="_blank">The problem and its history</a> (Wikipedia)<br>
+				&bull; Marijn Heule, Oliver Kullmann, and Victor Marek (2016), <a href="https://doi.org/10.1007/978-3-319-40970-2_15" target="_blank">Solving and Verifying the Boolean Pythagorean Triples Problem via Cube-and-Conquer</a>, SAT 2016, pp. 228–245.<br>
+				<hr>
+			<b>Schur Number 5</b><br>
+				&bull; <a href="https://en.wikipedia.org/wiki/Schur_number" target="_blank">The problem and its history</a> (Wikipedia)<br>
+				&bull; Marijn Heule (2018), <a href="https://arxiv.org/abs/1711.08076" target="_blank">Schur Number Five</a>, AAAI-18.<br>
+				<hr>
+			<b>Keller's Conjecture (dimension 7)</b><br>
+				&bull; <a href="https://en.wikipedia.org/wiki/Keller%27s_conjecture" target="_blank">The problem and its history</a> (Wikipedia)<br>
+				&bull; J. Brakensiek, M. Heule, J. Mackey, D. Narváez (2022), <a href="https://doi.org/10.1007/s10817-022-09623-5" target="_blank">The Resolution of Keller's Conjecture</a>, Journal of Automated Reasoning, 66 (3): 277–300.<br>
+				<hr>
+			<b>Empty Hexagons (Happy Ending problem)</b><br>
+				&bull; M. Heule, M. Scheucher (2024), <a href="https://doi.org/10.1007/978-3-031-57246-3_5" target="_blank">Happy Ending: An Empty Hexagon in Every Set of 30 Points</a>, TACAS 2024, pp. 61–80.<br>
+				<hr>
+			<b>The Fifth Busy Beaver Value</b><br>
+				&bull; <a href="https://en.wikipedia.org/wiki/Busy_beaver" target="_blank">The problem and its history</a> (Wikipedia)<br>
+				&bull; The bbchallenge Collaboration (2026), <a href="https://doi.org/10.1145/3798129.3806376" target="_blank">Determination of the Fifth Busy Beaver Value</a>, STOC 2026, pp. 565–574. Proved with a Coq (Rocq) formalization; see <a href="https://bbchallenge.org/" target="_blank">bbchallenge.org</a>.<br>
+				<hr>
+			<b>Ramsey's Theorem and exact values of Ramsey numbers</b><br>
+				&bull; <a href="https://en.wikipedia.org/wiki/Ramsey%27s_theorem" target="_blank">The problem and its history</a> (Wikipedia)<br>
+				&bull; Radziszowski, Stanisław P., <a href="https://doi.org/10.37236/21" target="_blank">Small Ramsey Numbers</a>, Electronic Journal of Combinatorics, Dynamic Surveys DS1 (regularly updated).<br>
+				<hr>
+			<b>Van der Waerden's Theorem and exact values of van der Waerden numbers</b><br>
+				&bull; <a href="https://en.wikipedia.org/wiki/Van_der_Waerden%27s_theorem" target="_blank">The theorem and its history</a> (Wikipedia)<br>
+				&bull; See the Wikipedia entry <a href="https://en.wikipedia.org/wiki/Van_der_Waerden_number" target="_blank">Van der Waerden number</a> for values and bounds, and my <a href="publications.html">publications</a> for the values I computed.<br>
 			<hr>
 		</div>
              
