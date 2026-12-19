@@ -56,6 +56,20 @@
 	<style>
 		a {text-decoration:none;}
 		hr {margin-top: 5px; margin-bottom: 5px;}
+		/* AI Links: landscape map and tags */
+		.ai-reviewed {background:#eef3f8; border-left:4px solid #0b59b3; padding:8px 12px; border-radius:4px;}
+		.ai-map {display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:10px; margin:15px 0 8px;}
+		.ai-box {display:block; border:1px solid #dbe3ec; border-top:4px solid #0b59b3; border-radius:6px; padding:10px 12px; background:#fff; color:#3b4a5a; transition:box-shadow .15s;}
+		.ai-box:hover {box-shadow:0 2px 8px rgba(11,89,179,.18); text-decoration:none;}
+		.ai-box-wide {grid-column:1 / -1;}
+		.ai-box-title {display:block; font-weight:700; color:#0b59b3; margin-bottom:3px;}
+		.ai-box-items {display:block; font-size:.85em; line-height:1.35;}
+		.ai-legend {font-size:.9em; color:#5b6573; margin-bottom:20px;}
+		.tg {display:inline-block; font-size:12px; line-height:18px; padding:0 6px; border-radius:3px; border:1px solid; vertical-align:middle;}
+		.tg-open {color:#1e7a46; border-color:#9fd3b4; background:#eef8f2;}
+		.tg-res {color:#5b6573; border-color:#c5cdd6; background:#f6f8fa;}
+		.tg-old {color:#9a4a12; border-color:#e8c3a6; background:#fdf4ee;}
+		h5[id] {scroll-margin-top:15px; margin-top:22px;}
 	</style>	
   </head>
     
@@ -112,115 +126,141 @@
       <p>Over the years, while exploring Artificial Intelligence and Machine Learning, I have encountered various AI frameworks, libraries, and tools. While some of these have become integral to my work and are used frequently, others have been explored occasionally, often driven by the challenges and requirements of projects. This page serves as a curated repository of links to an extensive collection of innovative AI resources that are changing the world.</p>
 
       <p>Spending several years experimenting with cutting-edge AI tools and technologies, I understand how overwhelming it can be to keep track of the vast array of resources available. Whether it’s generative AI models, classical machine learning frameworks, or tools for data processing and visualization, each plays a critical role in shaping AI solutions. I’ve created this page not just as a personal reference but as a resource for fellow AI enthusiasts, researchers, and developers seeking clarity amidst the noise.</p>
-            <h5>Generative AI technologies</h5>
+      <p class="ai-reviewed"><b>Last reviewed:</b> December 2026. AI models are updated every few months, so most links below point to each model family's overview page rather than to a specific version.</p>
+
+            <!-- Landscape map: each box links to its section below -->
+            <div class="ai-map" aria-label="Map of the AI landscape on this page">
+              <a class="ai-box" href="#frontier"><span class="ai-box-title">Frontier models</span><span class="ai-box-items">Claude &middot; Gemini &middot; GPT &middot; Muse &middot; Command</span></a>
+              <a class="ai-box" href="#open"><span class="ai-box-title">Open-weight models</span><span class="ai-box-items">DeepSeek &middot; Qwen &middot; Mistral &middot; Gemma &middot; Llama</span></a>
+              <a class="ai-box" href="#foundations"><span class="ai-box-title">Foundations</span><span class="ai-box-items">Transformer &middot; BERT &middot; T5 &middot; GPT-3</span></a>
+              <a class="ai-box" href="#image"><span class="ai-box-title">Images</span><span class="ai-box-items">Nano Banana &middot; Imagen &middot; DALL&middot;E &middot; Stable Diffusion</span></a>
+              <a class="ai-box" href="#video"><span class="ai-box-title">Video</span><span class="ai-box-items">Veo &middot; Runway &middot; Movie Gen &middot; Sora</span></a>
+              <a class="ai-box" href="#audio"><span class="ai-box-title">Audio &amp; speech</span><span class="ai-box-items">Whisper &middot; WaveNet &middot; VALL-E &middot; Coqui TTS</span></a>
+              <a class="ai-box" href="#code"><span class="ai-box-title">Code</span><span class="ai-box-items">Claude Code &middot; Codex &middot; Copilot &middot; AlphaCode</span></a>
+              <a class="ai-box" href="#science"><span class="ai-box-title">Science &amp; design</span><span class="ai-box-items">AlphaFold &middot; DreamFusion &middot; MetaHuman</span></a>
+              <a class="ai-box" href="#nlp"><span class="ai-box-title">Classic NLP toolkit</span><span class="ai-box-items">spaCy &middot; NLTK &middot; Flair &middot; fastText</span></a>
+              <a class="ai-box ai-box-wide" href="#build"><span class="ai-box-title">Building blocks</span><span class="ai-box-items">LangChain &middot; LlamaIndex &middot; MCP &middot; vector databases &middot; vLLM &middot; Ollama &middot; leaderboards</span></a>
+            </div>
+            <p class="ai-legend">Tags: <span class="tg tg-open">open weights</span> downloadable model weights &middot; <span class="tg tg-res">research</span> research release or paper, not a product &middot; <span class="tg tg-old">archived</span> no longer maintained or offered</p>
+
+            <h5 id="frontier">Frontier models</h5>
                 <hr>
-                <b>Text Generation Technologies</b><br>
-                &bull; <a href="https://ai.googleblog.com/2018/11/open-sourcing-bert-state-of-art-pre.html" target="_blank">BERT (Bidirectional Encoder Representations from Transformers)</a> - Contextual text understanding from <a href="https://research.google/" target="_blank">Google Research</a>. (<a href="https://arxiv.org/pdf/1810.04805" target="_blank">Paper</a>)<br>
-                &bull; <a href="https://huggingface.co/bigscience/bloom" target="_blank">BLOOM</a> - Open multilingual language generation model from <a href="https://huggingface.co/" target="_blank">Hugging Face</a>. (<a href="https://arxiv.org/pdf/2211.05100" target="_blank">Paper</a>)<br>
-                &bull; <a href="https://www.anthropic.com/claude" target="_blank">Claude</a> - AI assistant for dialogue and creative writing from <a href="https://www.anthropic.com/" target="_blank">Anthropic</a>.<br>
-                &bull; <a href="https://cohere.ai/" target="_blank">Cohere</a> - Language generation and retrieval-augmented generation.<br>
-                &bull; <a href="https://openai.com/research/gpt-4" target="_blank">GPT (Generative Pre-trained Transformer)</a> - Natural language understanding and generation from <a href="https://openai.com/" target="_blank">OpenAI</a>. (<a href="https://arxiv.org/pdf/2303.08774" target="_blank">Paper</a>)<br>
-                &bull; <a href="https://ai.meta.com/blog/large-language-model-llama-meta-ai/" target="_blank">LLaMA (Large Language Model Meta AI)</a> - Natural language understanding and generation from <a href="https://ai.meta.com/" target="_blank">Meta AI</a>. (<a href="https://arxiv.org/pdf/2302.13971" target="_blank">Paper</a>)<br>
-                &bull; <a href="https://ai.googleblog.com/2020/02/exploring-transfer-learning-with-t5.html" target="_blank">T5 (Text-to-Text Transfer Transformer)</a> - Text-to-text problem-solving framework from <a href="https://research.google/" target="_blank">Google Research</a>. (<a href="https://arxiv.org/pdf/2002.08910" target="_blank">Paper</a>)<br>
+                &bull; <a href="https://www.anthropic.com/claude" target="_blank">Claude</a> - Family of models (Haiku, Sonnet, Opus and the Mythos class) for reasoning, coding, agents and writing, from <a href="https://www.anthropic.com/" target="_blank">Anthropic</a>.<br>
+                &bull; <a href="https://deepmind.google/models/gemini/" target="_blank">Gemini</a> - Natively multimodal model family (text, images, audio, video) from <a href="https://deepmind.google/" target="_blank">Google DeepMind</a>. (<a href="https://arxiv.org/pdf/2312.11805" target="_blank">Gemini 1.0 paper</a>)<br>
+                &bull; <a href="https://platform.openai.com/docs/models" target="_blank">GPT</a> (Generative Pre-trained Transformer) - Model family behind ChatGPT, from <a href="https://openai.com/" target="_blank">OpenAI</a>. (<a href="https://arxiv.org/pdf/2303.08774" target="_blank">GPT-4 technical report</a>)<br>
+                &bull; <a href="https://dev.meta.ai/" target="_blank">Muse</a> - Meta's model family since 2026, succeeding Llama; includes the open-weight Muse Spark Open. From <a href="https://ai.meta.com/" target="_blank">Meta</a>.<br>
+                &bull; <a href="https://cohere.com/command" target="_blank">Command</a> - Enterprise models for retrieval-augmented generation (RAG) and agents, from <a href="https://cohere.com/" target="_blank">Cohere</a>.<br>
                 <hr>
-                <b>Image Generation Technologies</b><br>
-                &bull; <a href="https://openai.com/dall-e" target="_blank">DALL·E</a> - Text-to-image generation from <a href="https://openai.com/" target="_blank">OpenAI</a>. (<a href="https://cdn.openai.com/papers/dall-e-3.pdf" target="_blank">Paper</a>)<br>
-                &bull; <a href="https://deepmind.google/technologies/imagen-3/" target="_blank">Imagen-3</a> - Generative text-to-image model from <a href="https://deepmind.google/" target="_blank">Google Deepmind</a>. (<a href="https://storage.googleapis.com/deepmind-media/imagen/imagen_3_tech_report_update_dec2024_v2.pdf#page=26" target="_blank">Paper</a>) <br>
-                &bull; <a href="https://stability.ai/" target="_blank">Stable Diffusion</a> - Open-source text-to-image generator from <a href="https://stability.ai/" target="_blank">Stability.ai</a>. (<a href="https://arxiv.org/pdf/2403.03206" target="_blank">Paper</a>)<br>
-                
+
+            <h5 id="open">Open-weight models</h5>
                 <hr>
-                <b>Video Generation Technologies</b><br>
-                &bull; <a href="https://runwayml.com/research/introducing-gen-3-alpha" target="_blank">Gen-3 Alpha</a> - Accessible tools for AI-powered image and video creation from <a href="https://runwayml.com/" target="_blank">RunwayML</a>.<br>
-                &bull; <a href="https://imagen.research.google/video/" target="_blank">Imagen Video</a> - High-definition video generation from text by <a href="https://research.google/" target="_blank">Google Research</a>.<br>
-                &bull; <a href="https://ai.meta.com/research/movie-gen/" target="_blank">Movie Gen</a> - Text-to-video model by <a href="https://meta.com/" target="_blank">Meta</a>.<br>
-                &bull; <a href="https://deepmind.google/technologies/veo/" target="_blank">Veo</a> - Generative Video model from <a href="https://deepmind.google/" target="_blank">Google Deepmind</a>. <br>
+                &bull; <a href="https://www.deepseek.com/" target="_blank">DeepSeek</a> <span class="tg tg-open">open weights</span> - Open reasoning and chat models from DeepSeek. (<a href="https://arxiv.org/pdf/2501.12948" target="_blank">DeepSeek-R1 paper</a>)<br>
+                &bull; <a href="https://qwen.ai/" target="_blank">Qwen</a> <span class="tg tg-open">open weights</span> - Multilingual model family from Alibaba (<a href="https://qwenlm.github.io/" target="_blank">research blog</a>).<br>
+                &bull; <a href="https://mistral.ai/" target="_blank">Mistral</a> <span class="tg tg-open">open weights</span> - Open and commercial models from Mistral AI.<br>
+                &bull; <a href="https://deepmind.google/models/gemma/" target="_blank">Gemma</a> <span class="tg tg-open">open weights</span> - Lightweight open models built from Gemini research, from <a href="https://deepmind.google/" target="_blank">Google DeepMind</a>.<br>
+                &bull; <a href="https://huggingface.co/meta-llama" target="_blank">Llama</a> <span class="tg tg-open">open weights</span> - Meta's open model family from 2023 to Llama 4 (2025), now succeeded by Muse. (<a href="https://arxiv.org/pdf/2302.13971" target="_blank">LLaMA paper</a>)<br>
+                &bull; <a href="https://huggingface.co/bigscience/bloom" target="_blank">BLOOM</a> <span class="tg tg-open">open weights</span> - 176B-parameter open multilingual model from the BigScience collaboration, coordinated by <a href="https://huggingface.co/" target="_blank">Hugging Face</a>. (<a href="https://arxiv.org/pdf/2211.05100" target="_blank">Paper</a>)<br>
                 <hr>
-                <b>Audio Generation Technologies</b><br>
-                &bull; <a href="https://deepmind.com/research/highlighted-research/wavenet" target="_blank">WaveNet</a> - Natural text-to-speech synthesis <a href="https://deepmind.google/" target="_blank">Google Deepmind</a>.<br>
-                &bull; <a href="https://openai.com/research/jukebox" target="_blank">Jukebox</a> - Music generation from <a href="https://openai.com/" target="_blank">OpenAI</a>.<br>
-                &bull; <a href="https://www.microsoft.com/en-us/research/project/vall-e-x/" target="_blank">VALL-E</a> - Voice replication model from <a href="https://www.microsoft.com/en-us/research/" target="_blank">Microsoft Research</a>.<br>
-                &bull; <a href="https://www.descript.com/overdub" target="_blank">Overdub</a> - Custom voice cloning for content creation by <a href="https://www.descript.com" target="_blank">Descript</a>.<br>
-                &bull; <a href="https://www.flow-machines.com/" target="_blank">Flow Machines</a> - AI-generated music by <a href="https://www.sony.net/" target="_blank">Sony</a>.<br>
-                &bull; <a href="https://www.descript.com/lyrebird" target="_blank">Lyrebird</a> - AI for ultra-realistic voice cloning by <a href="https://www.descript.com" target="_blank">Descript</a>.<br>
+
+            <h5 id="foundations">Foundations: models that shaped the field</h5>
                 <hr>
-                <b>3D and Animation Technologies</b><br>
-                &bull; <a href="https://dreamfusion3d.github.io/" target="_blank">DreamFusion</a> - Text-to-3D model creation.<br>
-                &bull; <a href="https://www.unrealengine.com/en-US/metahuman" target="_blank">MetaHuman Creator</a> - High-quality, customizable 3D human avatars.<br>
+                &bull; <a href="https://arxiv.org/abs/1706.03762" target="_blank">Transformer</a> (2017) <span class="tg tg-res">research</span> - "Attention Is All You Need", the architecture behind today's language models, from Google.<br>
+                &bull; <a href="https://research.google/blog/open-sourcing-bert-state-of-the-art-pre-training-for-natural-language-processing/" target="_blank">BERT</a> (2018) <span class="tg tg-open">open weights</span> - Bidirectional Encoder Representations from Transformers, from <a href="https://research.google/" target="_blank">Google Research</a>. (<a href="https://arxiv.org/pdf/1810.04805" target="_blank">Paper</a>)<br>
+                &bull; <a href="https://huggingface.co/FacebookAI/roberta-base" target="_blank">RoBERTa</a> (2019) <span class="tg tg-open">open weights</span> - A Robustly Optimized BERT, from Facebook AI. (<a href="https://arxiv.org/pdf/1907.11692" target="_blank">Paper</a>)<br>
+                &bull; <a href="https://research.google/blog/exploring-transfer-learning-with-t5-the-text-to-text-transfer-transformer/" target="_blank">T5</a> (2019) <span class="tg tg-open">open weights</span> - Text-to-Text Transfer Transformer, from <a href="https://research.google/" target="_blank">Google Research</a>. (<a href="https://arxiv.org/pdf/1910.10683" target="_blank">Paper</a>)<br>
+                &bull; <a href="https://arxiv.org/abs/2005.14165" target="_blank">GPT-3</a> (2020) <span class="tg tg-res">research</span> - "Language Models are Few-Shot Learners", from <a href="https://openai.com/" target="_blank">OpenAI</a>.<br>
                 <hr>
-                <b>Code Generation Technologies</b><br>
-                &bull; <a href="https://openai.com/blog/openai-codex" target="_blank">Codex</a> - Code generation and debugging by <a href="https://openai.com/" target="_blank">OpenAI</a>.<br>
-                &bull; <a href="https://alphacode.deepmind.com/" target="_blank">AlphaCode</a> - Competitive programming problem-solving from <a href="https://deepmind.google/" target="_blank">Google Deepmind</a>.<br>
-                &bull; <a href="https://serp.ai/codet5/" target="_blank">CodeT5</a> - A Transformer-based model for code-related tasks from <a href="https://serp.ai/" target="_blank">Serp.ai</a>.<br>
-                
+
+            <h5 id="image">Image generation</h5>
                 <hr>
-                <b>Scientific Applications</b><br>
-                &bull; <a href="https://www.deepmind.com/research/highlighted-research/alphafold" target="_blank">AlphaFold</a> - Protein structure prediction from <a href="https://deepmind.google/" target="_blank">Google Deepmind</a>.<br>
+                &bull; <a href="https://deepmind.google/models/nano-banana/" target="_blank">Nano Banana</a> - Gemini's image generation and editing models, from <a href="https://deepmind.google/" target="_blank">Google DeepMind</a>.<br>
+                &bull; <a href="https://deepmind.google/models/imagen/" target="_blank">Imagen</a> - Text-to-image model family, from <a href="https://deepmind.google/" target="_blank">Google DeepMind</a>.<br>
+                &bull; <a href="https://platform.openai.com/docs/guides/image-generation" target="_blank">OpenAI image generation</a> - Image models in ChatGPT and the API, successors to <a href="https://openai.com/index/dall-e-3/" target="_blank">DALL&middot;E</a>. (<a href="https://cdn.openai.com/papers/dall-e-3.pdf" target="_blank">DALL&middot;E 3 paper</a>)<br>
+                &bull; <a href="https://stability.ai/" target="_blank">Stable Diffusion</a> <span class="tg tg-open">open weights</span> - Open text-to-image models, from Stability AI. (<a href="https://arxiv.org/pdf/2403.03206" target="_blank">Stable Diffusion 3 paper</a>)<br>
+                &bull; <a href="https://www.midjourney.com/" target="_blank">Midjourney</a> - Text-to-image service known for its artistic styles.<br>
                 <hr>
-                <b>Optimization and Design Technologies</b><br>
-                &bull; <a href="https://www.autodesk.com/solutions/generative-design" target="_blank">Generative Design</a> - AI-powered optimization tools for engineering and architecture by <a href="https://www.autodesk.com" target="_blank">Autodesk</a>.<br>
-                &bull; <a href="https://runwayml.com/" target="_blank">Runway ML</a> - AI tools for art creation and design.<br>
+
+            <h5 id="video">Video generation</h5>
                 <hr>
-                <b>Text-to-Anything Models</b><br>
-                &bull; <a href="https://deepmind.google/technologies/gemini/" target="_blank">Gemini 2.0</a> - Generalist AI model from <a href="https://deepmind.google/" target="_blank">Google Deepmind</a>. (<a href="https://arxiv.org/pdf/2312.11805" taregt="_blank">Paper</a>)<br>
-                &bull; <a href="https://makeavideo.studio/" target="_blank">Make-a-Video</a> - Text-to-video generation by <a href="https://ai.meta.com/" target="_blank">Meta AI</a>. (<a href="https://arxiv.org/pdf/2209.14792" target="_blank">Paper</a>)<br>
-                &bull; <a href="https://sites.research.google/phenaki/" target="_blank">Phenaki</a> - Long-form video generation from text by <a href="https://research.google/" target="_blank">Google Research</a>. (<a href="https://arxiv.org/pdf/2210.02399" target="_blank">Paper</a>)<br>
+                &bull; <a href="https://deepmind.google/models/veo/" target="_blank">Veo</a> - Video generation with sound, from <a href="https://deepmind.google/" target="_blank">Google DeepMind</a>.<br>
+                &bull; <a href="https://runwayml.com/research/introducing-runway-gen-4.5" target="_blank">Runway Gen-4.5</a> - Video generation and editing tools for creators, from <a href="https://runwayml.com/" target="_blank">Runway</a>.<br>
+                &bull; <a href="https://ai.meta.com/research/movie-gen/" target="_blank">Movie Gen</a> <span class="tg tg-res">research</span> - Text-to-video and video-editing research models, from <a href="https://ai.meta.com/" target="_blank">Meta</a>.<br>
+                &bull; <a href="https://openai.com/index/sora-2/" target="_blank">Sora 2</a> <span class="tg tg-old">archived</span> - Video and audio generation model from <a href="https://openai.com/" target="_blank">OpenAI</a>; the Sora app closed in April 2026.<br>
+                &bull; <a href="https://imagen.research.google/video/" target="_blank">Imagen Video</a> (2022) <span class="tg tg-res">research</span> - Early high-definition text-to-video, from <a href="https://research.google/" target="_blank">Google Research</a>.<br>
+                &bull; <a href="https://makeavideo.studio/" target="_blank">Make-A-Video</a> (2022) <span class="tg tg-res">research</span> - Text-to-video without paired text-video data, from <a href="https://ai.meta.com/" target="_blank">Meta AI</a>. (<a href="https://arxiv.org/pdf/2209.14792" target="_blank">Paper</a>)<br>
+                &bull; <a href="https://sites.research.google/gr/phenaki/" target="_blank">Phenaki</a> (2022) <span class="tg tg-res">research</span> - Long, story-like videos from a sequence of prompts, from <a href="https://research.google/" target="_blank">Google Research</a>. (<a href="https://arxiv.org/pdf/2210.02399" target="_blank">Paper</a>)<br>
                 <hr>
-            
-            <br>
-            <h5>NLP technologies</h5>
+
+            <h5 id="audio">Audio and speech</h5>
                 <hr>
-                <b>Language Models</b><br>
-                &bull; See "Text Generation Technologies" above.
+                &bull; <a href="https://github.com/openai/whisper" target="_blank">Whisper</a> <span class="tg tg-open">open weights</span> - Multilingual speech recognition, from <a href="https://openai.com/" target="_blank">OpenAI</a>.<br>
+                &bull; <a href="https://deepmind.google/research/wavenet/" target="_blank">WaveNet</a> (2016) <span class="tg tg-res">research</span> - Natural-sounding text-to-speech, from <a href="https://deepmind.google/" target="_blank">Google DeepMind</a>.<br>
+                &bull; <a href="https://www.microsoft.com/en-us/research/project/vall-e-x/" target="_blank">VALL-E</a> <span class="tg tg-res">research</span> - Voice cloning from a few seconds of audio, from <a href="https://www.microsoft.com/en-us/research/" target="_blank">Microsoft Research</a>.<br>
+                &bull; <a href="https://openai.com/index/jukebox/" target="_blank">Jukebox</a> (2020) <span class="tg tg-res">research</span> - Music generation with singing, from <a href="https://openai.com/" target="_blank">OpenAI</a>.<br>
+                &bull; <a href="https://www.descript.com/" target="_blank">Descript</a> - Text-based audio and video editing with AI voice tools; Descript acquired the voice-cloning startup Lyrebird.<br>
+                &bull; <a href="https://github.com/idiap/coqui-ai-TTS" target="_blank">Coqui TTS</a> <span class="tg tg-open">open weights</span> - Open-source text-to-speech toolkit (successor to Mozilla TTS), maintained by the Idiap Research Institute.<br>
+                &bull; <a href="https://kaldi-asr.org/" target="_blank">Kaldi</a> - Classic open-source toolkit for speech recognition.<br>
                 <hr>
-                <b>Text Classification and Sentiment Analysis</b><br>
-                &bull; <a href="https://github.com/google-research/bert" target="_blank">BERT for Classification</a> - Pre-trained model fine-tuned for text classification.<br>
-                &bull; <a href="https://huggingface.co/models" target="_blank">RoBERTa (A Robustly Optimized BERT)</a> - An optimized version of BERT for downstream tasks.<br>
-                &bull; <a href="https://fasttext.cc/" target="_blank">FastText</a> - Lightweight and efficient text classification.<br>
+
+            <h5 id="code">Code</h5>
                 <hr>
-                <b>Named Entity Recognition (NER)</b><br>
-                &bull; <a href="https://spacy.io/" target="_blank">spaCy</a> - Open-source library for NER, parsing, and tokenization.<br>
-                &bull; <a href="https://huggingface.co/flair" target="_blank">Flair</a> - Framework for NER using contextual embeddings.<br>
-                &bull; <a href="https://github.com/dbmdz/berts" target="_blank">BERT-based NER Models</a> - Pre-trained BERT fine-tuned for NER tasks.<br>
+                &bull; <a href="https://www.anthropic.com/claude-code" target="_blank">Claude Code</a> - Agentic coding tool for the terminal and IDEs, from <a href="https://www.anthropic.com/" target="_blank">Anthropic</a>.<br>
+                &bull; <a href="https://openai.com/codex/" target="_blank">Codex</a> - Coding agent from <a href="https://openai.com/" target="_blank">OpenAI</a>.<br>
+                &bull; <a href="https://github.com/features/copilot" target="_blank">GitHub Copilot</a> - AI pair programmer and coding agent, from GitHub.<br>
+                &bull; <a href="https://deepmind.google/blog/competitive-programming-with-alphacode/" target="_blank">AlphaCode</a> (2022) <span class="tg tg-res">research</span> - Competition-level programming, from <a href="https://deepmind.google/" target="_blank">Google DeepMind</a>. (<a href="https://arxiv.org/pdf/2203.07814" target="_blank">Paper</a>)<br>
+                &bull; <a href="https://github.com/salesforce/CodeT5" target="_blank">CodeT5</a> <span class="tg tg-open">open weights</span> - Encoder-decoder models for code understanding and generation, from Salesforce Research. (<a href="https://arxiv.org/pdf/2109.00859" target="_blank">Paper</a>)<br>
                 <hr>
-                <b>Question Answering</b><br>
-                &bull; <a href="https://rajpurkar.github.io/SQuAD-explorer/" target="_blank">SQuAD (Stanford Question Answering Dataset)</a> - Benchmark dataset for QA models.<br>
-                &bull; <a href="https://huggingface.co/transformers/task_summary.html#question-answering" target="_blank">BERT for QA</a> - Fine-tuned BERT models for extracting answers from context.<br>
-                &bull; <a href="https://www.allenai.org/" target="_blank">AllenNLP</a> - Framework for building QA systems.<br>
+
+            <h5 id="science">Science and design</h5>
                 <hr>
-                <b>Machine Translation</b><br>
-                &bull; <a href="https://ai.googleblog.com/2016/09/a-neural-network-for-machine.html" target="_blank">Google Neural Machine Translation (GNMT)</a> - Neural network for language translation.<br>
-                &bull; <a href="https://huggingface.co/Helsinki-NLP" target="_blank">MarianMT</a> - Multilingual translation models on Hugging Face.<br>
-                &bull; <a href="https://www.deepl.com/" target="_blank">DeepL</a> - High-quality translation service.<br>
+                &bull; <a href="https://deepmind.google/science/alphafold/" target="_blank">AlphaFold</a> - Protein structure prediction, from <a href="https://deepmind.google/" target="_blank">Google DeepMind</a>; recognized with the 2024 Nobel Prize in Chemistry (Demis Hassabis and John Jumper). (<a href="https://doi.org/10.1038/s41586-021-03819-2" target="_blank">AlphaFold 2 paper</a>, <a href="https://alphafold.ebi.ac.uk/" target="_blank">Protein Structure Database</a>)<br>
+                &bull; <a href="https://www.autodesk.com/solutions/generative-design" target="_blank">Generative Design</a> - AI-driven design exploration for engineering and architecture, from <a href="https://www.autodesk.com" target="_blank">Autodesk</a>.<br>
+                &bull; <a href="https://dreamfusion3d.github.io/" target="_blank">DreamFusion</a> (2022) <span class="tg tg-res">research</span> - Text-to-3D using 2D diffusion models, from Google Research. (<a href="https://arxiv.org/pdf/2209.14988" target="_blank">Paper</a>)<br>
+                &bull; <a href="https://www.metahuman.com/" target="_blank">MetaHuman</a> - Realistic, customizable 3D digital humans, from Epic Games.<br>
                 <hr>
-                <b>Text Summarization</b><br>
-                &bull; <a href="https://huggingface.co/transformers/task_summary.html#summarization" target="_blank">T5 for Summarization</a> - Summarizes text using text-to-text framework.<br>
-                &bull; <a href="https://github.com/google-research/pegasus" target="_blank">PEGASUS</a> - Specialized model for abstractive text summarization.<br>
+
+            <h5 id="build">Building blocks: frameworks, retrieval and serving</h5>
+                <hr>
+                <b>Frameworks and protocols</b><br>
+                &bull; <a href="https://huggingface.co/docs/transformers" target="_blank">Hugging Face Transformers</a> - Library for using and fine-tuning pre-trained models.<br>
+                &bull; <a href="https://www.langchain.com/" target="_blank">LangChain / LangGraph</a> - Frameworks for building LLM applications and agents.<br>
+                &bull; <a href="https://www.llamaindex.ai/" target="_blank">LlamaIndex</a> - Framework for connecting LLMs to your documents and data.<br>
+                &bull; <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a> - Open standard for connecting AI assistants to tools and data.<br>
+                <hr>
+                <b>Retrieval and vector search</b><br>
+                &bull; <a href="https://github.com/facebookresearch/faiss" target="_blank">FAISS</a> - Library for efficient similarity search over dense vectors, from Meta.<br>
+                &bull; <a href="https://github.com/pgvector/pgvector" target="_blank">pgvector</a> - Vector similarity search inside PostgreSQL.<br>
+                &bull; <a href="https://milvus.io/" target="_blank">Milvus</a> - Open-source vector database.<br>
+                &bull; <a href="https://weaviate.io/" target="_blank">Weaviate</a> - Open-source vector database for semantic search.<br>
+                &bull; <a href="https://www.pinecone.io/" target="_blank">Pinecone</a> - Managed vector database.<br>
+                &bull; <a href="https://www.elastic.co/elasticsearch" target="_blank">Elasticsearch</a> - Distributed search engine with keyword and vector search.<br>
+                <hr>
+                <b>Running models</b><br>
+                &bull; <a href="https://github.com/vllm-project/vllm" target="_blank">vLLM</a> - High-throughput inference and serving engine for LLMs.<br>
+                &bull; <a href="https://ollama.com/" target="_blank">Ollama</a> - Run open models on your own computer.<br>
+                &bull; <a href="https://github.com/ggml-org/llama.cpp" target="_blank">llama.cpp</a> - LLM inference in C/C++, including on laptops.<br>
+                <hr>
+                <b>Comparing models</b><br>
+                &bull; <a href="https://arena.ai/" target="_blank">Arena</a> (formerly LMArena) - Leaderboard based on people's head-to-head votes.<br>
+                &bull; <a href="https://artificialanalysis.ai/" target="_blank">Artificial Analysis</a> - Independent benchmarks of model quality, speed and price.<br>
+                <hr>
+
+            <h5 id="nlp">Classic NLP toolkit</h5>
+                <hr>
+                <b>Libraries</b><br>
+                &bull; <a href="https://spacy.io/" target="_blank">spaCy</a> - Industrial-strength NLP: tokenization, parsing, named entity recognition (NER).<br>
+                &bull; <a href="https://www.nltk.org/" target="_blank">NLTK</a> - Toolkit for tokenization, stemming, parsing and sentiment analysis.<br>
+                &bull; <a href="https://github.com/flairNLP/flair" target="_blank">Flair</a> - Framework for NER and text classification with contextual embeddings.<br>
+                &bull; <a href="https://fasttext.cc/" target="_blank">fastText</a> - Lightweight, fast text classification and word vectors, from Meta.<br>
                 &bull; <a href="https://opennmt.net/" target="_blank">OpenNMT</a> - Toolkit for machine translation and summarization.<br>
+                &bull; <a href="https://github.com/allenai/allennlp" target="_blank">AllenNLP</a> <span class="tg tg-old">archived</span> - NLP research library, from AI2; archived in December 2022.<br>
                 <hr>
-                <b>Speech Recognition and Text-to-Speech</b><br>
-                &bull; <a href="https://github.com/openai/whisper" target="_blank">Whisper</a> - Automatic speech recognition by OpenAI.<br>
-                &bull; <a href="https://deepmind.com/research/highlighted-research/wavenet" target="_blank">WaveNet</a> - Text-to-speech synthesis by DeepMind.<br>
-                &bull; <a href="https://github.com/mozilla/TTS" target="_blank">Mozilla TTS</a> - Open-source text-to-speech framework.<br>
-                &bull; <a href="https://kaldi-asr.org/" target="_blank">Kaldi</a> - Toolkit for speech recognition.<br>
-                <hr>
-                <b>Information Retrieval</b><br>
-                &bull; <a href="https://www.elastic.co/elasticsearch/" target="_blank">Elasticsearch</a> - Distributed search engine for text-based queries.<br>
-                &bull; <a href="https://weaviate.io/" target="_blank">Weaviate</a> - Vector search engine for semantic search.<br>
-                &bull; <a href="https://cohere.ai/" target="_blank">Cohere Semantic Search</a> - AI-powered semantic search APIs.<br>
-                <hr>
-                <b>Sentiment Analysis</b><br>
-                &bull; <a href="https://www.nltk.org/" target="_blank">NLTK</a> - Toolkit for text preprocessing and sentiment analysis.<br>
-                &bull; <a href="https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment" target="_blank">RoBERTa for Sentiment Analysis</a> - Fine-tuned sentiment classification models.<br>
-                &bull; <a href="https://github.com/cjhutto/vaderSentiment" target="_blank">VADER</a> - Sentiment analysis tool optimized for social media.<br>
-                <hr>
-                <b>Text Generation</b><br>
-                &bull; <a href="https://huggingface.co/transformers/task_summary.html#text-generation" target="_blank">GPT for Text Generation</a> - Generate coherent and creative text.<br>
-                &bull; <a href="https://transformer.huggingface.co/" target="_blank">Hugging Face Transformers</a> - API for fine-tuning and generating text.<br>
-                <hr>
-                <b>Preprocessing libraries</b><br>
-                &bull; <a href="https://www.nltk.org/" target="_blank">NLTK</a> - Toolkit for tokenization, stemming, and parsing.<br>
-                &bull; <a href="https://spacy.io/" target="_blank">spaCy</a> - Industrial-strength NLP for large-scale projects.<br>
-                &bull; <a href="https://github.com/flairNLP/flair" target="_blank">Flair</a> - Easy-to-use library for embeddings and preprocessing.<br>
+                <b>Common tasks</b><br>
+                &bull; Text classification and sentiment: <a href="https://huggingface.co/docs/transformers/tasks/sequence_classification" target="_blank">fine-tuning guide</a>, <a href="https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment" target="_blank">Twitter-RoBERTa sentiment model</a>, <a href="https://github.com/cjhutto/vaderSentiment" target="_blank">VADER</a> (rule-based, for social media).<br>
+                &bull; Named entity recognition: <a href="https://huggingface.co/docs/transformers/tasks/token_classification" target="_blank">token classification guide</a>, plus spaCy and Flair above.<br>
+                &bull; Question answering: <a href="https://huggingface.co/docs/transformers/tasks/question_answering" target="_blank">guide</a>, <a href="https://rajpurkar.github.io/SQuAD-explorer/" target="_blank">SQuAD</a> benchmark dataset.<br>
+                &bull; Machine translation: <a href="https://research.google/blog/a-neural-network-for-machine-translation-at-production-scale/" target="_blank">Google Neural Machine Translation</a> (2016), <a href="https://huggingface.co/Helsinki-NLP" target="_blank">MarianMT models</a>, <a href="https://www.deepl.com/" target="_blank">DeepL</a>.<br>
+                &bull; Summarization: <a href="https://huggingface.co/docs/transformers/tasks/summarization" target="_blank">guide</a>, <a href="https://github.com/google-research/pegasus" target="_blank">PEGASUS</a>.<br>
             </div>
              
 	</div>
